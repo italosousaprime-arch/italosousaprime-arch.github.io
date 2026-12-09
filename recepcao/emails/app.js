@@ -285,7 +285,8 @@
     const ult = c.mensagens[c.mensagens.length - 1];
     L.innerHTML = `
       <div class="conv-topo"><div><button class="botao secundario voltar-lista" id="btn-voltar">← Voltar</button><h2>${esc(ult?.assunto || "(sem assunto)")}</h2><div class="nota">${c.mensagens.length} mensage${c.mensagens.length > 1 ? "ns" : "m"} na conversa</div></div>
-      <button class="botao secundario" id="btn-nao-lida">Marcar como não lida</button></div>
+      <div class="acoes-topo"><button class="botao ia" id="btn-resumir">✨ Resumir com IA</button><button class="botao secundario" id="btn-nao-lida">Marcar como não lida</button></div></div>
+      <div id="resumo-ia"></div>
       ${c.mensagens.map((m, i) => `
         <article class="msg${i < c.mensagens.length - 1 ? " recolhida" : ""}" data-id="${esc(m.id)}">
           <div class="msg-cab"><div><div class="de">${esc(nomeDe(m.de))} <span class="meta">&lt;${esc(emailDe(m.de))}&gt;</span></div>
@@ -296,6 +297,7 @@
           <div class="msg-corpo"><iframe sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin" referrerpolicy="no-referrer" title="Conteúdo da mensagem"></iframe></div>
           ${m.anexos.length ? `<div class="anexos">${m.anexos.map((a) => `<button class="anexo" data-msg="${esc(m.id)}" data-att="${esc(a.attachmentId)}" data-nome="${esc(a.nome)}" data-tipo="${esc(a.tipo)}">📎 ${esc(a.nome)} <span class="nota">${tamanho(a.tamanho)}</span></button>`).join("")}</div>` : ""}
           <div class="acoes">
+            <button class="botao ia" data-resp-ia="${esc(m.id)}">✨ Responder com IA</button>
             <button class="botao secundario" data-resp="${esc(m.id)}">↩ Responder</button>
             <button class="botao secundario" data-todos="${esc(m.id)}">↩ Responder a todos</button>
             <button class="botao secundario" data-enc="${esc(m.id)}">↪ Encaminhar</button>
@@ -317,6 +319,8 @@
     L.querySelectorAll("[data-desv]").forEach((b) => (b.onclick = () => desvincular(b.dataset.desv)));
     L.querySelectorAll("[data-hist]").forEach((b) => (b.onclick = () => historicoCliente(b.dataset.hist)));
     $("#btn-voltar").onclick = () => app.classList.remove("lendo");
+    $("#btn-resumir").onclick = () => resumirIA(c.id);
+    L.querySelectorAll("[data-resp-ia]").forEach((b) => (b.onclick = () => responderIA(b)));
     $("#btn-nao-lida").onclick = async () => {
       try {
         await api("marcar", { ids: [ult.id], lida: false });
@@ -342,6 +346,50 @@
     } catch (e) { toast(e.message, true); }
     b.disabled = false; b.innerHTML = txt;
   }
+
+  // ---------- assistente de IA (Muse da Meta) ----------
+  function iaLigada() {
+    if (est.conta?.ia) return true;
+    toast("O assistente de IA ainda não foi ligado: falta cadastrar a chave da IA no servidor.", true);
+    return false;
+  }
+  async function resumirIA(threadId) {
+    if (!iaLigada()) return;
+    const box = $("#resumo-ia"), btn = $("#btn-resumir");
+    btn.disabled = true; box.innerHTML = `<div class="caixa-ia">✨ Lendo a conversa…</div>`;
+    try {
+      const r = await api("ia", { tipo: "resumir", threadId });
+      if (est.sel !== threadId) return;
+      box.innerHTML = `<div class="caixa-ia"><div class="caixa-ia-cab"><b>✨ Resumo da IA</b><button class="link" id="fechar-resumo">fechar</button></div><div class="caixa-ia-txt">${esc(r.texto)}</div><div class="nota">Gerado por IA (${esc(r.modelo)}). Confira antes de agir.</div></div>`;
+      $("#fechar-resumo").onclick = () => (box.innerHTML = "");
+    } catch (e) { box.innerHTML = ""; toast(e.message, true); }
+    finally { if ($("#btn-resumir")) $("#btn-resumir").disabled = false; }
+  }
+  async function responderIA(b) {
+    if (!iaLigada()) return;
+    const txt = b.textContent; b.disabled = true; b.textContent = "✨ Escrevendo…";
+    try {
+      const r = await api("ia", { tipo: "responder", threadId: est.sel });
+      responder(b.dataset.respIa, false);
+      $("#form-compor").corpo.value = r.texto;
+      $("#compor-nota").textContent = "Texto sugerido pela IA: revise antes de enviar. O histórico da conversa vai citado abaixo.";
+    } catch (e) { toast(e.message, true); }
+    finally { b.disabled = false; b.textContent = txt; }
+  }
+  $("#btn-melhorar").onclick = async (ev) => {
+    const b = ev.currentTarget, f = $("#form-compor");
+    if (!f.corpo.value.trim()) return toast("Escreva o texto primeiro; a IA revisa o que estiver na mensagem.", true);
+    if (!iaLigada()) return;
+    const txt = b.textContent; b.disabled = true; b.textContent = "✨ Revisando…";
+    try {
+      const anterior = f.corpo.value;
+      const r = await api("ia", { tipo: "melhorar", texto: anterior });
+      f.corpo.value = r.texto;
+      $("#compor-nota").innerHTML = `Texto revisado pela IA. <button type="button" class="link" id="desfazer-ia">Desfazer</button>`;
+      $("#desfazer-ia").onclick = () => { f.corpo.value = anterior; $("#compor-nota").textContent = ""; };
+    } catch (e) { toast(e.message, true); }
+    finally { b.disabled = false; b.textContent = txt; }
+  };
 
   // ---------- compor / responder / encaminhar ----------
   const msgPorId = (id) => est.conversa?.mensagens.find((m) => m.id === id);
