@@ -40,6 +40,9 @@
       ? d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
       : d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: d.getFullYear() === hoje.getFullYear() ? undefined : "2-digit" });
   };
+  // O Gmail manda o trecho (snippet) já com entidades HTML (&#39; &quot;...): decodifica antes de escapar de novo.
+  const _dec = document.createElement("textarea");
+  const desent = (t) => { _dec.innerHTML = String(t ?? ""); return _dec.value; };
   const dataHora = (ms) => new Date(ms).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" });
   const tamanho = (b) => b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`;
   let toastT;
@@ -244,7 +247,7 @@
         <span class="item-txt">
         <span class="l1"><span class="quem">${enviados ? `<span class="nota">Para</span> ` : ""}${esc(nome)}${mais > 0 ? ` <span class="nota">+${mais}</span>` : ""}</span><span class="quando">${m.temAnexo ? "📎 " : ""}${quando(m.data)}</span></span>
         <span class="ass">${esc(m.assunto || "(sem assunto)")}</span>
-        <span class="tre">${esc(m.trecho)}</span>
+        <span class="tre">${esc(desent(m.trecho))}</span>
         ${tags ? `<span class="tags">${tags}</span>` : ""}</span></button>`;
     }).join("") + (est.proxima ? `<button class="botao secundario mais" id="btn-mais">Carregar mais</button>` : "");
     lista.querySelectorAll(".item").forEach((b) => (b.onclick = () => abrirConversa(b.dataset.t, b.dataset.id)));
@@ -292,7 +295,7 @@
           <div class="msg-cab"><div><div class="de">${esc(nomeDe(m.de))} <span class="meta">&lt;${esc(emailDe(m.de))}&gt;</span></div>
             <div class="meta">Para: ${esc(m.para)}${m.cc ? ` · Cc: ${esc(m.cc)}` : ""}</div></div>
             <div class="meta">${dataHora(m.data)}</div></div>
-          <div class="tre">${esc(m.trecho)}</div>
+          <div class="tre">${esc(desent(m.trecho))}</div>
           ${blocoCliente(m)}
           <div class="msg-corpo"><iframe sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin" referrerpolicy="no-referrer" title="Conteúdo da mensagem"></iframe></div>
           ${m.anexos.length ? `<div class="anexos">${m.anexos.map((a) => `<button class="anexo" data-msg="${esc(m.id)}" data-att="${esc(a.attachmentId)}" data-nome="${esc(a.nome)}" data-tipo="${esc(a.tipo)}">📎 ${esc(a.nome)} <span class="nota">${tamanho(a.tamanho)}</span></button>`).join("")}</div>` : ""}
