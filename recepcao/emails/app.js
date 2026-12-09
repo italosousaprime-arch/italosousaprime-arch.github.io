@@ -363,7 +363,7 @@
     try {
       const r = await api("ia", { tipo: "resumir", threadId });
       if (est.sel !== threadId) return;
-      box.innerHTML = `<div class="caixa-ia"><div class="caixa-ia-cab"><b>✨ Resumo da IA</b><button class="link" id="fechar-resumo">fechar</button></div><div class="caixa-ia-txt">${esc(r.texto)}</div><div class="nota">Gerado por IA (${esc(r.modelo)}). Confira antes de agir.</div></div>`;
+      box.innerHTML = `<div class="caixa-ia"><div class="caixa-ia-cab"><b>✨ Resumo da IA</b><button class="link" id="fechar-resumo">fechar</button></div><div class="caixa-ia-txt">${esc(r.texto).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</div><div class="nota">Gerado por IA (${esc(r.modelo)}). Confira antes de agir.</div></div>`;
       $("#fechar-resumo").onclick = () => (box.innerHTML = "");
     } catch (e) { box.innerHTML = ""; toast(e.message, true); }
     finally { if ($("#btn-resumir")) $("#btn-resumir").disabled = false; }
@@ -374,7 +374,7 @@
     try {
       const r = await api("ia", { tipo: "responder", threadId: est.sel });
       responder(b.dataset.respIa, false);
-      $("#form-compor").corpo.value = r.texto;
+      $("#form-compor").corpo.value = r.texto.replace(/\*\*(.+?)\*\*/g, "$1");
       $("#compor-nota").textContent = "Texto sugerido pela IA: revise antes de enviar. O histórico da conversa vai citado abaixo.";
     } catch (e) { toast(e.message, true); }
     finally { b.disabled = false; b.textContent = txt; }
@@ -387,7 +387,7 @@
     try {
       const anterior = f.corpo.value;
       const r = await api("ia", { tipo: "melhorar", texto: anterior });
-      f.corpo.value = r.texto;
+      f.corpo.value = r.texto.replace(/\*\*(.+?)\*\*/g, "$1");
       $("#compor-nota").innerHTML = `Texto revisado pela IA. <button type="button" class="link" id="desfazer-ia">Desfazer</button>`;
       $("#desfazer-ia").onclick = () => { f.corpo.value = anterior; $("#compor-nota").textContent = ""; };
     } catch (e) { toast(e.message, true); }
