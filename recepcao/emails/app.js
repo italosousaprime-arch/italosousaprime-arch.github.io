@@ -219,7 +219,12 @@
   }
   function desenharLista() {
     const lista = $("#lista");
-    if (!est.itens.length) { lista.innerHTML = `<div class="aviso-centro">Nenhuma mensagem encontrada.</div>`; return; }
+    if (!est.itens.length) {
+      lista.innerHTML = `<div class="aviso-centro">${est.pasta === "SENT" && !est.busca
+        ? `Esta conta ainda não enviou nenhum e-mail.<br>O que você mandar por <b>Nova mensagem</b>, responder ou encaminhar aparece aqui (e no Enviados do Gmail).`
+        : "Nenhuma mensagem encontrada."}</div>`;
+      return;
+    }
     const enviados = est.pasta === "SENT";
     lista.innerHTML = est.itens.map((m) => {
       const outro = enviados ? m.para : m.de;
