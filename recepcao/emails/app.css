@@ -38,9 +38,10 @@ button,input,textarea,select{font:inherit;color:inherit}
 .entrada:focus,.campo input:focus,.campo textarea:focus{outline:2px solid var(--ring);outline-offset:0}
 select.entrada{flex:0 0 auto;min-width:0}
 .lista{overflow-y:auto;flex:1}
-.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--border);background:none;padding:10px 14px;cursor:pointer}
+.item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;border-bottom:1px solid var(--border);background:none;padding:10px 14px;cursor:pointer}
 .item:hover{background:var(--muted)}
 .item.sel{background:var(--accent)}
+.item-txt{flex:1;min-width:0;display:flex;flex-direction:column}
 .item .l1{display:flex;justify-content:space-between;gap:8px;font-size:13px}
 .item .quem{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item .quando{color:var(--muted-foreground);font-size:11px;white-space:nowrap}
@@ -117,3 +118,16 @@ select.entrada{flex:0 0 auto;min-width:0}
   .historico{grid-column:auto}
   .menu{display:none}
 }
+
+.grupo{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted-foreground);margin:12px 12px 4px}
+.pasta .ic{display:inline-block;width:22px}
+.pasta.ativa .contador{background:var(--primary)}
+.lista-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:12px 14px 0}
+.lista-cab b{font-size:15px}
+.avatar{flex:0 0 34px;width:34px;height:34px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.tags .tag{margin-left:0}
+.tag.promo{background:color-mix(in oklch,var(--destructive) 14%,transparent);color:var(--destructive)}
+.tag.social{background:color-mix(in oklch,#4f7cac 18%,transparent);color:#4f7cac}
+.tag.upd{background:color-mix(in oklch,var(--warning) 22%,transparent)}
+.tag.pessoal{background:color-mix(in oklch,var(--success) 16%,transparent);color:var(--success)}

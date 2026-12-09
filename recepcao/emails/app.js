@@ -9,10 +9,25 @@
   const app = $("#app");
 
   const est = {
-    pasta: "INBOX", busca: "", filtro: "todas", itens: [], proxima: null, historyId: null,
+    pasta: "PRIM", busca: "", filtro: "todas", itens: [], proxima: null, historyId: null,
     sel: null, conversa: null, conta: null, empresas: [], vinculos: [], envios: [], carregando: false,
     anexos: [], compor: null,
   };
+
+  // Pastas: as quatro primeiras são as abas da Caixa de entrada do próprio Gmail (categorias).
+  const PASTAS = {
+    PRIM: { api: "INBOX", q: "category:primary", nome: "Principal", ic: "📥", dica: "Pessoas e clientes, sem propaganda" },
+    UPD: { api: "INBOX", q: "category:updates", nome: "Atualizações", ic: "🔔", dica: "Avisos, confirmações, contas e boletos" },
+    PROMO: { api: "INBOX", q: "category:promotions", nome: "Promoções", ic: "🏷️", dica: "Ofertas e marketing" },
+    SOCIAL: { api: "INBOX", q: "category:social", nome: "Social", ic: "👥", dica: "Redes sociais" },
+    SENT: { api: "SENT", q: "", nome: "Enviados", ic: "📤", dica: "Tudo o que saiu desta conta (Central, Gmail e Outlook)" },
+    ALL: { api: "ALL", q: "", nome: "Todas as mensagens", ic: "🗂️", dica: "Tudo, inclusive arquivadas" },
+    HIST: { nome: "Histórico da Central", ic: "🧾", dica: "Envios feitos por esta Central, com status" },
+  };
+  const CATEGORIAS = { CATEGORY_PROMOTIONS: ["Promoção", "promo"], CATEGORY_SOCIAL: ["Social", "social"], CATEGORY_UPDATES: ["Atualização", "upd"], CATEGORY_FORUMS: ["Fórum", "upd"] };
+  const CORES = ["#c99a2e", "#4f7cac", "#5b8c5a", "#a05c7b", "#7a6cc4", "#c0673f", "#3d8f8f", "#8a7a5c"];
+  const iniciais = (n) => (String(n).replace(/[^\p{L}\p{N} ]/gu, " ").trim().split(/\s+/).slice(0, 2).map((p) => p[0]).join("") || "?").toUpperCase();
+  const cor = (t) => { let h = 0; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return CORES[h % CORES.length]; };
 
   // ---------- util ----------
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -127,12 +142,15 @@
       <aside class="painel lateral">
         <h1>Gmail</h1>
         <button class="botao primario largo" id="btn-nova">✉️ Nova mensagem</button>
-        <button class="pasta" data-pasta="INBOX">Caixa de entrada <span class="contador" id="cont-nl" hidden></span></button>
-        <button class="pasta" data-pasta="SENT">Enviados (Gmail)</button>
-        <button class="pasta" data-pasta="ALL">Todas as mensagens</button>
-        <button class="pasta" data-pasta="HIST">Histórico da Central</button>
+        <div class="grupo">Caixa de entrada</div>
+        ${["PRIM", "UPD", "PROMO", "SOCIAL"].map(botaoPasta).join("")}
+        <div class="grupo">Saída</div>
+        ${botaoPasta("SENT")}${botaoPasta("HIST")}
+        <div class="grupo">Arquivo</div>
+        ${botaoPasta("ALL")}
       </aside>
       <section class="painel lista-p">
+        <div class="lista-cab"><div><b id="titulo-pasta"></b><div class="nota" id="dica-pasta"></div></div><span class="nota" id="total-pasta"></span></div>
         <div class="barra">
           <input class="entrada" id="busca" type="search" placeholder="Buscar por nome, e-mail ou assunto">
           <select class="entrada" id="filtro" aria-label="Filtro"><option value="todas">Todas</option><option value="nao_lidas">Não lidas</option><option value="lidas">Lidas</option></select>
@@ -149,7 +167,15 @@
     $("#btn-atualizar").onclick = () => recarregar();
     marcarPasta();
   }
-  function marcarPasta() { app.querySelectorAll(".pasta").forEach((b) => b.classList.toggle("ativa", b.dataset.pasta === est.pasta)); }
+  function botaoPasta(k) {
+    const P = PASTAS[k];
+    return `<button class="pasta" data-pasta="${k}" title="${esc(P.dica)}"><span><span class="ic">${P.ic}</span>${esc(P.nome)}</span><span class="contador" data-cont="${k}" hidden></span></button>`;
+  }
+  function marcarPasta() {
+    app.querySelectorAll(".pasta").forEach((b) => b.classList.toggle("ativa", b.dataset.pasta === est.pasta));
+    const P = PASTAS[est.pasta]; if (!P || !$("#titulo-pasta")) return;
+    $("#titulo-pasta").textContent = `${P.ic} ${P.nome}`; $("#dica-pasta").textContent = P.dica;
+  }
   function trocarPasta(p) {
     if (est.pasta === "HIST" || p === "HIST") { est.pasta = p; montarLayout(); }
     est.pasta = p; marcarPasta(); est.sel = null;
@@ -165,23 +191,31 @@
     const lista = $("#lista");
     if (!mais) lista.innerHTML = `<div class="aviso-centro">Carregando…</div>`;
     try {
-      const r = await api("listar", { pasta: est.pasta, busca: est.busca, filtro: est.filtro, pagina: mais ? est.proxima : null });
+      const P = PASTAS[est.pasta] || PASTAS.PRIM;
+      // Com busca digitada, procura em toda a pasta (sem limitar à categoria).
+      const busca = [est.busca.trim() ? "" : P.q, est.busca].filter(Boolean).join(" ");
+      const r = await api("listar", { pasta: P.api, busca, filtro: est.filtro, pagina: mais ? est.proxima : null });
       est.itens = mais ? [...est.itens, ...r.itens] : r.itens;
       est.proxima = r.proxima;
       if (r.historyId) est.historyId = r.historyId;
       desenharLista();
-      if (est.pasta === "INBOX" && !mais) contarNaoLidas();
+      if (!mais) { $("#total-pasta").textContent = r.total ? `${r.total > 200 ? "200+" : r.total} mensage${r.total > 1 ? "ns" : "m"}` : ""; contarNaoLidas(); }
     } catch (e) {
       if (e.codigo === "desconectado") return iniciar();
       lista.innerHTML = `<div class="aviso-centro">${esc(e.message)}</div>`;
     } finally { est.carregando = false; }
   }
+  let contando = false;
   async function contarNaoLidas() {
+    if (contando) return; contando = true;
     try {
-      const r = await api("listar", { pasta: "INBOX", filtro: "nao_lidas", limite: 50 });
-      const c = $("#cont-nl"); if (!c) return;
-      c.hidden = !r.itens.length; c.textContent = r.proxima ? "50+" : r.itens.length;
-    } catch {}
+      await Promise.all(["PRIM", "UPD", "PROMO", "SOCIAL"].map(async (k) => {
+        const r = await api("listar", { pasta: "INBOX", busca: PASTAS[k].q, filtro: "nao_lidas", limite: 1 }).catch(() => null);
+        const c = app.querySelector(`[data-cont="${k}"]`); if (!c || !r) return;
+        const n = r.itens.length ? Math.max(r.total, 1) : 0;
+        c.hidden = !n; c.textContent = n > 99 ? "99+" : n;
+      }));
+    } finally { contando = false; }
   }
   function desenharLista() {
     const lista = $("#lista");
@@ -190,10 +224,23 @@
     lista.innerHTML = est.itens.map((m) => {
       const outro = enviados ? m.para : m.de;
       const cli = enderecos(enviados ? `${m.para},${m.cc}` : m.de).map(empresaPorEmail).find(Boolean);
+      const nome = nomeDe(String(outro || "").split(",")[0]) || "(sem destinatário)";
+      const mais = enviados ? enderecos(`${m.para},${m.cc}`).length - 1 : 0;
+      const cat = (m.rotulos || []).map((r) => CATEGORIAS[r]).find(Boolean);
+      const meu = !enviados && (m.rotulos || []).includes("SENT");
+      const tags = [
+        cli?.empresa ? `<span class="tag cliente">🏢 ${esc(cli.empresa.nome)}</span>` : "",
+        enviados ? `<span class="tag ok">enviado</span>` : meu ? `<span class="tag ok">você enviou</span>` : "",
+        cat && est.pasta !== "PROMO" && est.pasta !== "SOCIAL" && est.pasta !== "UPD" ? `<span class="tag ${cat[1]}">${cat[0]}</span>` : "",
+        !enviados && !cat && (m.rotulos || []).includes("INBOX") && est.pasta !== "PRIM" ? `<span class="tag pessoal">Principal</span>` : "",
+      ].join("");
       return `<button class="item${m.lida ? "" : " nao-lida"}${est.sel === m.threadId ? " sel" : ""}" data-t="${esc(m.threadId)}" data-id="${esc(m.id)}">
-        <div class="l1"><span class="quem">${enviados ? "Para: " : ""}${esc(nomeDe(outro.split(",")[0]))}${cli?.empresa ? `<span class="tag cliente">${esc(cli.empresa.nome)}</span>` : ""}</span><span class="quando">${m.temAnexo ? "📎 " : ""}${quando(m.data)}</span></div>
-        <div class="ass">${esc(m.assunto || "(sem assunto)")}</div>
-        <div class="tre">${esc(m.trecho)}</div></button>`;
+        <span class="avatar" style="background:${cor(emailDe(String(outro || "").split(",")[0]))}">${esc(iniciais(nome))}</span>
+        <span class="item-txt">
+        <span class="l1"><span class="quem">${enviados ? `<span class="nota">Para</span> ` : ""}${esc(nome)}${mais > 0 ? ` <span class="nota">+${mais}</span>` : ""}</span><span class="quando">${m.temAnexo ? "📎 " : ""}${quando(m.data)}</span></span>
+        <span class="ass">${esc(m.assunto || "(sem assunto)")}</span>
+        <span class="tre">${esc(m.trecho)}</span>
+        ${tags ? `<span class="tags">${tags}</span>` : ""}</span></button>`;
     }).join("") + (est.proxima ? `<button class="botao secundario mais" id="btn-mais">Carregar mais</button>` : "");
     lista.querySelectorAll(".item").forEach((b) => (b.onclick = () => abrirConversa(b.dataset.t, b.dataset.id)));
     $("#btn-mais")?.addEventListener("click", () => recarregar(true));
