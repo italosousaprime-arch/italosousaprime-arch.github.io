@@ -125,7 +125,7 @@
     app.className = "corpo";
     app.innerHTML = `
       <aside class="painel lateral">
-        <h1>Central de E-mails</h1>
+        <h1>Gmail</h1>
         <button class="botao primario largo" id="btn-nova">✉️ Nova mensagem</button>
         <button class="pasta" data-pasta="INBOX">Caixa de entrada <span class="contador" id="cont-nl" hidden></span></button>
         <button class="pasta" data-pasta="SENT">Enviados (Gmail)</button>
