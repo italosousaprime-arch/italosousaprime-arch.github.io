@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><!--rotas-spa--><script>(function(){var r=new URLSearchParams(location.search).get('__rota');if(r&&r.indexOf('/recepcao/')===0){history.replaceState(null,'',r);}})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central de E-mails · Prime Recepção</title>
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="./app.css">
+<script>document.documentElement.classList.toggle("dark", localStorage.getItem("prime-theme") === "dark");</script>
+</head>
+<body>
+<div class="shell">
+  <header class="topo">
+    <a class="marca" href="../" title="Voltar ao sistema"><img src="../__l5e/assets-v1/54d9e25f-5a46-4386-bf1a-e3fcdd48b5e3/logo-prime.png" alt="Prime Soluções Contábeis"></a>
+    <nav class="menu" aria-label="Menu">
+      <a href="../">Visão geral</a><a href="../empresas">Empresas</a><a href="../solicitacoes">Solicitações</a>
+      <a href="../certificados">Certificados</a><a href="../mensagens">Mensagens</a><a href="../relatorios">Relatórios</a>
+      <a class="ativo" href="./" aria-current="page">Central de E-mails</a>
+    </nav>
+    <div class="conta" id="conta"></div>
+  </header>
+
+  <main id="app" class="corpo">
+    <div class="aviso-centro">Carregando…</div>
+  </main>
+</div>
+
+<dialog id="compor" class="modal">
+  <form id="form-compor" method="dialog" autocomplete="off">
+    <header class="modal-topo"><h2 id="compor-titulo">Nova mensagem</h2><button type="button" class="icone" data-fechar aria-label="Fechar">✕</button></header>
+    <label class="campo"><span>Para</span><input name="para" required placeholder="cliente@empresa.com.br; outro@exemplo.com" list="sugestoes"></label>
+    <div class="linha2">
+      <label class="campo"><span>Cc</span><input name="cc" list="sugestoes"></label>
+      <label class="campo"><span>Cco</span><input name="cco" list="sugestoes"></label>
+    </div>
+    <label class="campo"><span>Assunto</span><input name="assunto"></label>
+    <label class="campo"><span>Mensagem</span><textarea name="corpo" rows="10"></textarea></label>
+    <div id="anexos-originais"></div>
+    <div class="anexar">
+      <label class="botao secundario"><input type="file" id="arquivos" multiple hidden>📎 Anexar arquivos</label>
+      <ul id="lista-anexos" class="chips"></ul>
+    </div>
+    <p class="nota" id="compor-nota"></p>
+    <footer class="modal-rodape">
+      <button type="button" class="botao secundario" data-fechar>Cancelar</button>
+      <button type="submit" class="botao primario" id="btn-enviar">Enviar</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="vincular" class="modal pequeno">
+  <form method="dialog">
+    <header class="modal-topo"><h2>Vincular e-mail a uma empresa</h2><button type="button" class="icone" data-fechar aria-label="Fechar">✕</button></header>
+    <p class="nota" id="vincular-email"></p>
+    <input id="vincular-busca" class="entrada" placeholder="Buscar empresa por nome ou CNPJ">
+    <ul id="vincular-lista" class="lista-empresas"></ul>
+  </form>
+</dialog>
+
+<datalist id="sugestoes"></datalist>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
