@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sistemas da Prime · Apresentação à diretoria</title>
+  <meta name="description" content="Os sete sistemas desenvolvidos para a Prime Soluções Contábeis: o que cada um resolve, o que faz, as demonstrações em vídeo e o impacto para a operação.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="./marca/logo-prime.png" type="image/png">
+  <!-- primeira pintura: nunca a página crua. O tema (?tema=) liga aqui, antes de qualquer arquivo; a folha do site
+       vem em <link> (segura a pintura até chegar), nunca pelo JS. O que entra por tempo só se esconde com o JS no ar
+       (classe .js); se ele não subir em 4 s, a trava cai e a página aparece inteira. -->
+  <script>
+    (function () {
+      var d = document.documentElement, q = new URLSearchParams(location.search);
+      var temas = ['prime'], t = q.get('tema');
+      d.dataset.tema = temas.indexOf(t) < 0 ? 'prime' : t;
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido', 'estatica');
+      setTimeout(function () { if (!window.__primeViva) d.classList.remove('js'); }, 4000);
+    })();
+  </script>
+  <style>html{color:#0b0b0c;background:#fff}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}</style>
+  <link rel="preload" as="image" href="./video/montagem.webp" fetchpriority="high">
+  <script type="module" crossorigin src="./assets/index-COBLJoH_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DKnDpwx1.css">
+</head>
+<body>
+  <a class="pular" href="#prova">Pular para o conteúdo</a>
+
+  <header class="barra" data-barra data-tom="claro">
+  <div class="barra__linha">
+    <a class="marca" href="#topo" aria-label="Prime, voltar ao início">
+      <span class="marca__simbolo" aria-hidden="true"></span>
+      <span class="marca__nome">Prime</span>
+    </a>
+
+    <nav class="barra__nav" aria-label="Principal">
+      <button class="barra__link" type="button" data-menu="sistemas" aria-expanded="false" aria-controls="menu-sistemas"><span>Sistemas</span></button>
+      <button class="barra__link" type="button" data-menu="setores" aria-expanded="false" aria-controls="menu-setores"><span>Setores</span></button>
+      <a class="barra__link" href="#camadas"><span>Antes e agora</span></a>
+      <a class="barra__link" href="#notas"><span>Demonstrações</span></a>
+    </nav>
+
+    <div class="barra__acoes">
+      <a class="btn btn--p btn--fio barra__entrar" href="https://italosousaprime-arch.github.io/" target="_blank" rel="noopener">Abrir o Sistema Prime</a>
+      <a class="btn btn--p barra__cta" href="#casos">Ver os sistemas</a>
+      <button class="barra__hamb" type="button" aria-label="Abrir o menu" aria-expanded="false" aria-controls="menu-celular">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- menus grandes: abrem ao passar o cursor, ao clicar e pelo teclado; a foto troca com o item apontado -->
+  <div class="menu" id="menu-sistemas" data-menu-painel="sistemas" hidden>
+    <div class="menu__dentro">
+      <div class="menu__col">
+        <p class="rotulo menu__rotulo">No ar</p>
+        <a class="menu__item" href="#sistema-prime" data-foto="sistema-prime"><span>Sistema Prime</span></a>
+        <a class="menu__item" href="#recepcao" data-foto="recepcao"><span>Prime Recepção</span></a>
+        <a class="menu__item" href="#alvara" data-foto="alvara"><span>Sistema Alvará</span></a>
+        <a class="menu__item" href="#lumen" data-foto="lumen"><span>Lumen</span></a>
+      </div>
+      <div class="menu__col">
+        <p class="rotulo menu__rotulo">Em teste e desenvolvimento</p>
+        <a class="menu__item" href="#agente" data-foto="agente"><span>Agente de Reuniões</span></a>
+        <a class="menu__item" href="#fiscal" data-foto="fiscal"><span>PRIME FISCAL</span></a>
+        <a class="menu__item" href="#agentes" data-foto="agentes"><span>Prime Agents</span></a>
+      </div>
+      <figure class="menu__foto" aria-hidden="true"></figure>
+    </div>
+  </div>
+
+  <div class="menu" id="menu-setores" data-menu-painel="setores" hidden>
+    <div class="menu__dentro">
+      <div class="menu__col">
+        <p class="rotulo menu__rotulo">Atendimento e gestão</p>
+        <a class="menu__item" href="#recepcao" data-foto="recepcao"><span>Recepção</span></a>
+        <a class="menu__item" href="#sistema-prime" data-foto="sistema-prime"><span>Diretoria</span></a>
+      </div>
+      <div class="menu__col">
+        <p class="rotulo menu__rotulo">Departamentos</p>
+        <a class="menu__item" href="#fiscal" data-foto="fiscal"><span>Fiscal</span></a>
+        <a class="menu__item" href="#sistema-prime" data-foto="sistema-prime"><span>Pessoal</span></a>
+        <a class="menu__item" href="#lumen" data-foto="lumen"><span>Contábil</span></a>
+        <a class="menu__item" href="#alvara" data-foto="alvara"><span>Legalização</span></a>
+      </div>
+      <figure class="menu__foto" aria-hidden="true"></figure>
+    </div>
+  </div>
+</header>
+
+<!-- menu do celular: folha que desce do topo com os links grandes -->
+<div class="folha" id="menu-celular" hidden>
+  <nav class="folha__nav" aria-label="Menu">
+    <a class="folha__link" href="#casos"><span>Os sistemas</span></a>
+    <a class="folha__link" href="#setores"><span>Setores</span></a>
+    <a class="folha__link" href="#camadas"><span>Antes e agora</span></a>
+    <a class="folha__link" href="#notas"><span>Demonstrações</span></a>
+    <a class="folha__link" href="#fecho"><span>Encerramento</span></a>
+  </nav>
+  <a class="btn btn--acento folha__cta" href="#casos">Ver os sistemas
+    <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </a>
+</div>
+
+
+  <main>
+    <!-- Hero + pilha: uma cena só, presa enquanto a rolagem conta a história. O vídeo da moldura é o mesmo que o WebGL
+     usa como camada do meio da pilha; sem WebGL (ou com movimento reduzido) ficam a moldura e os textos em coluna. -->
+<section class="cena" id="topo" data-cena data-fundo="cena" aria-label="Os sistemas da Prime">
+  <div class="cena__palco">
+    <div class="cena__fundo" aria-hidden="true"></div>
+
+    <div class="hero__moldura">
+      <video class="hero__video" muted playsinline loop preload="auto" poster="./video/montagem.webp" aria-hidden="true" tabindex="-1">
+        <source src="./video/montagem.mp4" type="video/mp4" media="(min-width: 761px)">
+        <source src="./video/montagem-720.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <canvas class="cena__gl" aria-hidden="true"></canvas>
+
+    <h1 class="hero__titulo linhas">
+      <span class="l" style="--i: 0"><span>Os sistemas que organizam</span></span>
+      <span class="l" style="--i: 1"><span>a operação da Prime.</span></span>
+    </h1>
+
+    <div class="cena__texto cena__texto--centro" data-fase="centro">
+      <h2 class="cena__titulo linhas">
+        <span class="l" style="--i: 0"><span>Por trás de cada setor, um sistema.</span></span>
+      </h2>
+      <p class="cena__p">Sete sistemas desenvolvidos para a Prime Soluções Contábeis: as telas que a equipe usa, as regras de cada setor e os dados de cada empresa, organizados num lugar só.</p>
+    </div>
+
+    <div class="cena__texto cena__texto--esq" data-fase="produto">
+      <p class="rotulo cena__rotulo"><i aria-hidden="true"></i>Em uso</p>
+      <h2 class="cena__titulo linhas">
+        <span class="l" style="--i: 0"><span>Sistemas que a equipe</span></span>
+        <span class="l" style="--i: 1"><span>usa no dia a dia.</span></span>
+      </h2>
+      <p class="cena__p">Cada sistema nasceu de uma necessidade real de um setor da Prime. Quatro já estão no ar, no navegador, e três seguem em teste ou em desenvolvimento.</p>
+      <a class="btn btn--acento cena__btn" href="#casos">Ver os sistemas
+        <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <ul class="cena__setores" aria-label="Setores atendidos"><li>Recepção</li><li>Fiscal</li><li>Pessoal</li><li>Contábil</li><li>Legalização</li><li>Diretoria</li></ul>
+    </div>
+
+    <div class="cena__texto cena__texto--dir" data-fase="engenharia">
+      <p class="rotulo cena__rotulo"><i aria-hidden="true"></i>Controle</p>
+      <h2 class="cena__titulo linhas">
+        <span class="l" style="--i: 0"><span>Prazos e documentos</span></span>
+        <span class="l" style="--i: 1"><span>sob controle.</span></span>
+      </h2>
+      <p class="cena__p">Empresas, certificados, alvarás, obrigações e demandas ficam registrados com responsável e histórico, e a direção acompanha a operação a partir de um painel.</p>
+      <a class="btn btn--acento cena__btn" href="#camadas">Antes e agora
+        <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+    <!-- Prova: o cartão de cor sobe por cima da pilha ainda presa; a frase acende numa varredura, linha a linha, presa à
+     rolagem; a foto em pé troca deslizando em três marcos. -->
+<section class="prova" id="prova" data-fundo="tinta" data-cena aria-label="O que foi construído">
+  <div class="prova__palco">
+    <div class="prova__quadro">
+      <div class="prova__cartao">
+        <p class="prova__frase" data-varre>Sete sistemas construídos para a Prime, um para cada parte da operação.</p>
+        <p class="prova__fonte">Quatro já estão no ar; três seguem em teste ou em desenvolvimento. Situação em dezembro de 2026.</p>
+      </div>
+      <figure class="prova__janela" aria-label="As telas dos sistemas">
+        <div class="prova__fotos">
+          <img src="./img/prova/recepcao.webp" width="760" height="950" alt="Prime Recepção: o relatório de certificados digitais acaba de ser baixado" decoding="async">
+          <img src="./img/prova/alvara.webp" width="760" height="950" alt="Sistema Alvará: a visão geral com os processos e as licenças que vencem em até 30 dias" decoding="async" loading="lazy">
+          <img src="./img/prova/sistema-prime.webp" width="760" height="950" alt="Sistema Prime: demandas da equipe por empresa, com as concluídas e as atrasadas" decoding="async" loading="lazy">
+        </div>
+        <span class="prova__alca" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </figure>
+    </div>
+  </div>
+</section>
+
+    <!-- Setores: a última palavra do título troca sozinha e as miniaturas correm num arco embaixo dele, como um disco
+     que gira um passo por troca. A do alto do arco é o setor da vez. Dá para arrastar o disco e clicar numa foto. -->
+<section class="setores" id="setores" data-fundo="nevoa" data-painel aria-labelledby="setores-titulo">
+  <div class="setores__topo">
+    <h2 class="h2 setores__titulo linhas" id="setores-titulo">
+      <span class="l" style="--i: 0"><span>Sistemas feitos</span></span>
+      <span class="l" style="--i: 1"><span>para <span class="troca"><span class="troca__palavra is-vez">a recepção</span></span></span></span>
+    </h2>
+    <a class="btn btn--p entra" style="--i: 3" href="#casos">Ver os sistemas <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </div>
+  <div class="disco" data-disco aria-hidden="true"><div class="disco__roda"></div></div>
+  <p class="so-leitor">Setores atendidos pelos sistemas: recepção, fiscal, departamento pessoal, contábil, legalização e diretoria.</p>
+</section>
+
+    <!-- Os sistemas: fila de cartões para arrastar (ou andar pelas setas). No hover, a cor entra no cartão a partir do
+     ponto em que o cursor entrou. O cartão inteiro leva à seção do sistema. -->
+<section class="casos" id="casos" data-fundo="nevoa" data-fica aria-labelledby="casos-titulo">
+  <div class="casos__topo cont">
+    <h2 class="h2 linhas" id="casos-titulo">
+      <span class="l" style="--i: 0"><span>Sete sistemas,</span></span>
+      <span class="l" style="--i: 1"><span>um para cada necessidade.</span></span>
+    </h2>
+    <div class="casos__setas entra" style="--i: 2">
+      <button class="seta" type="button" data-anda="-1" aria-label="Sistemas anteriores"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 2L4 6l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="seta" type="button" data-anda="1" aria-label="Próximos sistemas"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+  <div class="casos__janela" data-trilho tabindex="0" aria-label="Os sete sistemas, role de lado">
+    <ul class="casos__trilho">
+      <li class="caso" data-caso>
+        <span class="caso__marca"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="8.5" height="8.5" rx="2" fill="currentColor"/><rect x="15.5" y="4" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="15.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="15.5" y="15.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></span>
+        <p class="caso__frase">Equipe, departamentos, demandas, obrigações e empresas num só painel.</p>
+        <p class="caso__cliente"><a class="caso__link" href="#sistema-prime">Sistema Prime</a><span class="caso__setor rotulo">Em uso</span></p>
+      </li>
+      <li class="caso" data-caso>
+        <span class="caso__marca"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 15l3.5-9h13L24 15v7H4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M4 15h6l1.5 3h5l1.5-3h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span>
+        <p class="caso__frase">Empresas, solicitações, certificados e e-mails da recepção num ambiente só.</p>
+        <p class="caso__cliente"><a class="caso__link" href="#recepcao">Prime Recepção</a><span class="caso__setor rotulo">Em uso</span></p>
+      </li>
+      <li class="caso" data-caso>
+        <span class="caso__marca"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 3.5h10l5 5V24.5H7z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M10.5 16l3 3 5.5-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <p class="caso__frase">Empresas, processos e licenças, com leitura automática de documentos.</p>
+        <p class="caso__cliente"><a class="caso__link" href="#alvara">Sistema Alvará</a><span class="caso__setor rotulo">Em uso</span></p>
+      </li>
+      <li class="caso" data-caso>
+        <span class="caso__marca"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3.5" y="5" width="21" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9 15v-3M14 15V9M19 15v-5M14 19v5M10 24h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <p class="caso__frase">Do balanço e da DRE à apresentação pronta para o cliente.</p>
+        <p class="caso__cliente"><a class="caso__link" href="#lumen">Lumen</a><span class="caso__setor rotulo">Em validação</span></p>
+      </li>
+      <li class="caso" data-caso>
+        <span class="caso__marca"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="10" y="3.5" width="8" height="13" rx="4" fill="currentColor"/><path d="M6 13a8 8 0 0 0 16 0M14 21v4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <p class="caso__frase">Escuta a reunião e entrega tarefas, prazos, decisões e o relatório.</p>
+        <p class="caso__cliente"><a class="caso__link" href="#agente">Agente de Reuniões</a><span class="caso__setor rotulo">Em testes</span></p>
+      </li>
+      <li class="caso" data-caso>
+        <span class="caso__marca"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="6" width="20" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4 11.5h20M9.5 3.5v5M18.5 3.5v5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="15" y="15" width="5" height="5" rx="1" fill="currentColor"/></svg></span>
+        <p class="caso__frase">Central fiscal com agenda de obrigações, documentos e leitura local.</p>
+        <p class="caso__cliente"><a class="caso__link" href="#fiscal">PRIME FISCAL</a><span class="caso__setor rotulo">Em desenvolvimento</span></p>
+      </li>
+      <li class="caso" data-caso>
+        <span class="caso__marca"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="10" cy="9.5" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="19.5" cy="11" r="3" fill="currentColor"/><path d="M3.5 23c0-4 3-6.5 6.5-6.5s6.5 2.5 6.5 6.5M17 17.5c3.5 0 7 1.5 7 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <p class="caso__frase">Uma equipe de agentes de IA que prepara o trabalho da recepção.</p>
+        <p class="caso__cliente"><a class="caso__link" href="#agentes">Prime Agents</a><span class="caso__setor rotulo">Piloto</span></p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+    
+<section class="sis" id="sistema-prime" data-fundo="papel" data-painel data-fica aria-labelledby="sistema-prime-titulo">
+  <div class="cont">
+    <header class="sis__topo">
+      <p class="rotulo sis__rotulo entra" style="--i: 0"><i aria-hidden="true"></i>Sistema 1 de 7 · Gestão da operação</p>
+      <h2 class="sis__nome linhas" id="sistema-prime-titulo"><span class="l" style="--i: 0"><span>Sistema Prime</span></span></h2>
+      <p class="sis__resumo entra" style="--i: 2">Equipe, departamentos, demandas, obrigações e empresas num só painel.</p>
+    </header>
+
+    <div class="sis__abre">
+      <div class="sis__desc entra" style="--i: 3">
+        <p class="corpo">A plataforma de gestão integrada da Prime Soluções Contábeis. Reúne a equipe, os departamentos, as demandas, as obrigações mensais e as empresas da carteira, com uma visão geral da operação logo na página inicial.</p>
+        <p class="corpo sis__objetivo"><b>Objetivo.</b> Dar à gestão uma visão única da operação e permitir distribuir e acompanhar o trabalho de cada colaborador, departamento e empresa.</p>
+      </div>
+      <dl class="sis__ficha entra" style="--i: 4">
+        <div><dt class="rotulo">Situação</dt><dd><span class="sis__selo">Em uso</span></dd></div>
+        <div><dt class="rotulo">Quem usa</dt><dd>Fiscal, Pessoal, Contábil, Legalização, Diretoria</dd></div>
+        <div><dt class="rotulo">Para que serve</dt><dd>Saber quem está com cada tarefa e o que está atrasado.</dd></div>
+      </dl>
+    </div>
+
+    <figure class="sis__tela entra"><div class="player" data-player data-video="sistema-prime" data-titulo="Sistema Prime — demonstração">
+        <video class="player__video" muted playsinline loop preload="none" aria-label="Sistema Prime — demonstração"></video>
+        <img class="player__capa" src="./posters/sistema-prime.jpg" width="1600" height="900" alt="Tela do Sistema Prime" loading="lazy" decoding="async">
+        <button class="player__assistir" type="button">
+          <span class="player__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <span class="player__rotulo">Assistir à demonstração<small>1min32, com som</small></span>
+        </button>
+        <div class="player__barra" hidden>
+          <button class="player__botao" type="button" data-acao="tocar" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="i-play" d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+          <input class="player__tempo" type="range" min="0" max="1000" value="0" step="1" aria-label="Posição do vídeo">
+          <span class="player__relogio">0:00</span>
+          <button class="player__botao" type="button" data-acao="som" aria-label="Tirar o som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="i-onda" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="i-mudo" d="M15.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <button class="player__botao" type="button" data-acao="tela" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div></figure>
+
+    <div class="sis__grade">
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">Por que foi criado</h3>
+        <p class="corpo">O trabalho da Prime passa por quatro departamentos e por centenas de obrigações por mês. Sem um lugar comum, a informação fica espalhada e o acompanhamento depende de perguntar a cada pessoa.</p>
+        <ul class="sis__dores"><li>Demandas distribuídas por conversa, sem prazo nem responsável registrados.</li><li>Obrigações mensais refeitas à mão para cada empresa, todo mês.</li><li>Pouca visibilidade do que está atrasado ou aguardando o cliente.</li><li>Dados das empresas e dos responsáveis espalhados em planilhas.</li></ul>
+      </div>
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">O que ele faz</h3>
+        <ul class="sis__funcoes"><li><b>Visão geral e resumo operacional</b><span>Processos atrasados e os que aguardam o cliente em destaque, com estatísticas e as atividades recentes da equipe.</span></li><li><b>Equipe Prime</b><span>Cada colaborador com o seu departamento, as suas tarefas e o percentual de andamento.</span></li><li><b>Departamentos</b><span>Fiscal, pessoal, contábil e societário, cada um com a sua equipe, os seus indicadores e as suas demandas.</span></li><li><b>Demandas</b><span>Criadas com empresa, responsável, prazo e prioridade; depois, acompanhadas como abertas, atrasadas ou concluídas.</span></li><li><b>Obrigações mensais</b><span>Organizadas por empresa e competência, com vencimento e situação. Todo mês elas se renovam: abrem no dia 1, fecham no dia 15 e ficam salvas até serem concluídas.</span></li><li><b>Alteração em toda a carteira</b><span>Ao mudar ou excluir uma obrigação, é possível aplicar só àquela empresa ou a todas as empresas da carteira.</span></li><li><b>Empresas e funcionários</b><span>Cada cliente com os responsáveis por departamento e os processos abertos; os dados da equipe centralizados.</span></li><li><b>Aprovações e relatórios</b><span>As solicitações que dependem de validação num fluxo próprio, e relatórios com os dados da operação.</span></li><li><b>Configurações</b><span>Usuários e acessos, permissões, departamentos, notificações, processos, importações e segurança. Tema claro ou escuro.</span></li></ul>
+      </div>
+    </div>
+
+    <div class="sis__bloco sis__bloco--vant">
+      <h3 class="h3 sis__h entra">Vantagens</h3>
+      <ul class="sis__vantagens"><li class="entra" style="--i: 0"><span class="rotulo">Informação centralizada</span><p>Equipe, empresas, demandas e obrigações no mesmo painel, com os mesmos dados para todos.</p></li><li class="entra" style="--i: 1"><span class="rotulo">Acompanhamento fácil</span><p>O percentual de andamento de cada pessoa e a lista de atrasados aparecem sem precisar perguntar.</p></li><li class="entra" style="--i: 2"><span class="rotulo">Menos trabalho manual</span><p>As obrigações cadastradas se renovam sozinhas a cada mês, em vez de serem lançadas de novo.</p></li><li class="entra" style="--i: 3"><span class="rotulo">Processos organizados</span><p>Toda demanda nasce com empresa, responsável, prazo e prioridade.</p></li><li class="entra" style="--i: 4"><span class="rotulo">Mais controle</span><p>A gestão vê a carga de cada departamento e decide com base no que está registrado.</p></li><li class="entra" style="--i: 5"><span class="rotulo">Comunicação interna</span><p>Quem faz o quê fica escrito no sistema, não só na conversa.</p></li></ul>
+    </div>
+
+    <div class="sis__impacto entra">
+      <h3 class="rotulo sis__impacto-rotulo"><i aria-hidden="true"></i>Impacto para a Prime</h3>
+      <p class="sis__impacto-frase">O Sistema Prime dá à direção a fotografia da operação a qualquer momento: o que está em dia, o que atrasou e com quem está cada tarefa. Para os departamentos, significa começar o mês com as obrigações já abertas e um único lugar para registrar o andamento.</p>
+    </div>
+
+    <div class="sis__hoje">
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">Onde está hoje</h3>
+        <p class="corpo">No ar no navegador e em uso pela equipe.</p>
+      </div>
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">O que falta</h3>
+        <ul class="sis__falta"><li>Concluir a mudança do banco de dados para uma conta própria da Prime (os dados já foram exportados).</li></ul>
+      </div>
+      <div class="sis__acoes entra">
+        <a class="btn btn--acento" href="https://italosousaprime-arch.github.io/" target="_blank" rel="noopener">Abrir o Sistema Prime <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn btn--fio" href="#recepcao">Próximo: Prime Recepção <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sis" id="recepcao" data-fundo="tinta" data-painel data-fica aria-labelledby="recepcao-titulo">
+  <div class="cont">
+    <header class="sis__topo">
+      <p class="rotulo sis__rotulo entra" style="--i: 0"><i aria-hidden="true"></i>Sistema 2 de 7 · Atendimento e recepção</p>
+      <h2 class="sis__nome linhas" id="recepcao-titulo"><span class="l" style="--i: 0"><span>Prime Recepção</span></span></h2>
+      <p class="sis__resumo entra" style="--i: 2">Empresas, solicitações, certificados e e-mails da recepção num ambiente só.</p>
+    </header>
+
+    <div class="sis__abre">
+      <div class="sis__desc entra" style="--i: 3">
+        <p class="corpo">O sistema próprio da recepção da Prime. Organiza as empresas, as solicitações dos clientes, os certificados digitais e, agora, a caixa de e-mails, com relatórios e ferramentas de apoio ao atendimento.</p>
+        <p class="corpo sis__objetivo"><b>Objetivo.</b> Transformar a maneira como a recepção organiza as informações e realiza os atendimentos, com tudo o que ela usa reunido num painel.</p>
+      </div>
+      <dl class="sis__ficha entra" style="--i: 4">
+        <div><dt class="rotulo">Situação</dt><dd><span class="sis__selo">Em uso</span></dd></div>
+        <div><dt class="rotulo">Quem usa</dt><dd>Recepção, Diretoria</dd></div>
+        <div><dt class="rotulo">Para que serve</dt><dd>Registrar e acompanhar cada pedido que chega à recepção.</dd></div>
+      </dl>
+    </div>
+
+    <figure class="sis__tela entra"><div class="player" data-player data-video="recepcao" data-titulo="Prime Recepção — demonstração">
+        <video class="player__video" muted playsinline loop preload="none" aria-label="Prime Recepção — demonstração"></video>
+        <img class="player__capa" src="./posters/recepcao.jpg" width="1600" height="900" alt="Tela do Prime Recepção" loading="lazy" decoding="async">
+        <button class="player__assistir" type="button">
+          <span class="player__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <span class="player__rotulo">Assistir à demonstração<small>1min52, com som</small></span>
+        </button>
+        <div class="player__barra" hidden>
+          <button class="player__botao" type="button" data-acao="tocar" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="i-play" d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+          <input class="player__tempo" type="range" min="0" max="1000" value="0" step="1" aria-label="Posição do vídeo">
+          <span class="player__relogio">0:00</span>
+          <button class="player__botao" type="button" data-acao="som" aria-label="Tirar o som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="i-onda" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="i-mudo" d="M15.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <button class="player__botao" type="button" data-acao="tela" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div></figure>
+
+    <div class="sis__grade">
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">Por que foi criado</h3>
+        <p class="corpo">A recepção é a porta de entrada dos clientes: recebe pedidos, documentos e e-mails o dia todo e precisa saber a situação de cada empresa e de cada certificado.</p>
+        <ul class="sis__dores"><li>Pedidos dos clientes sem um registro comum para acompanhar.</li><li>Vencimentos de certificados digitais consultados um a um.</li><li>E-mails de clientes separados das informações da empresa.</li><li>Planilhas e mensagens montadas manualmente a cada atendimento.</li></ul>
+      </div>
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">O que ele faz</h3>
+        <ul class="sis__funcoes"><li><b>Visão geral</b><span>Indicadores de empresas, certificados, vencimentos e outras informações importantes num só painel.</span></li><li><b>Empresas</b><span>Cadastros organizados, com acesso aos diferentes departamentos de cada empresa.</span></li><li><b>Solicitações</b><span>Área própria para registrar e acompanhar as demandas dos clientes.</span></li><li><b>Certificados digitais</b><span>Consulta e exportação de planilhas personalizadas, com a identidade visual da Prime.</span></li><li><b>Entrada de planilhas</b><span>Recebimento de dados por planilha, sem redigitar.</span></li><li><b>Assistente de mensagens</b><span>Apoio para montar as mensagens do dia a dia da recepção.</span></li><li><b>Relatórios</b><span>Informações da recepção organizadas para acompanhamento.</span></li><li><b>Gmail integrado</b><span>Caixa de entrada dentro do sistema, com abas, enviados e etiquetas; enviar, responder e encaminhar; vincular o e-mail ao cliente. Acesso restrito aos administradores.</span></li><li><b>Assistente de IA nos e-mails</b><span>Resume uma mensagem, sugere uma resposta e melhora o texto antes do envio. Quem envia é sempre o colaborador.</span></li></ul>
+      </div>
+    </div>
+
+    <div class="sis__bloco sis__bloco--vant">
+      <h3 class="h3 sis__h entra">Vantagens</h3>
+      <ul class="sis__vantagens"><li class="entra" style="--i: 0"><span class="rotulo">Informação centralizada</span><p>Empresas, solicitações, certificados e e-mails no mesmo ambiente.</p></li><li class="entra" style="--i: 1"><span class="rotulo">Acompanhamento fácil</span><p>Cada solicitação fica registrada e visível até ser resolvida.</p></li><li class="entra" style="--i: 2"><span class="rotulo">Economia de tempo</span><p>Planilhas de certificados saem prontas, já com a identidade da Prime.</p></li><li class="entra" style="--i: 3"><span class="rotulo">Processos organizados</span><p>O e-mail do cliente fica ligado à empresa, e não perdido na caixa geral.</p></li><li class="entra" style="--i: 4"><span class="rotulo">Comunicação interna</span><p>A recepção registra o pedido uma vez, e o histórico fica para quem atender depois.</p></li></ul>
+    </div>
+
+    <div class="sis__impacto entra">
+      <h3 class="rotulo sis__impacto-rotulo"><i aria-hidden="true"></i>Impacto para a Prime</h3>
+      <p class="sis__impacto-frase">A recepção passa a atender com a informação na mão: a situação da empresa, o certificado que vai vencer e o e-mail que o cliente mandou ficam no mesmo lugar. Para os outros setores, os pedidos chegam registrados, com histórico.</p>
+    </div>
+
+    <div class="sis__hoje">
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">Onde está hoje</h3>
+        <p class="corpo">No ar no navegador. O Gmail integrado já está conectado.</p>
+      </div>
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">O que falta</h3>
+        <ul class="sis__falta"><li>Publicar o aplicativo do Google (hoje em modo de teste, que pede nova conexão a cada sete dias).</li></ul>
+      </div>
+      <div class="sis__acoes entra">
+        <a class="btn btn--acento" href="https://italosousaprime-arch.github.io/recepcao/" target="_blank" rel="noopener">Abrir o Prime Recepção <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn btn--fio" href="#alvara">Próximo: Sistema Alvará <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sis" id="alvara" data-fundo="papel" data-painel data-fica aria-labelledby="alvara-titulo">
+  <div class="cont">
+    <header class="sis__topo">
+      <p class="rotulo sis__rotulo entra" style="--i: 0"><i aria-hidden="true"></i>Sistema 3 de 7 · Legalização e licenças</p>
+      <h2 class="sis__nome linhas" id="alvara-titulo"><span class="l" style="--i: 0"><span>Sistema Alvará</span></span></h2>
+      <p class="sis__resumo entra" style="--i: 2">Empresas, processos e licenças, com leitura automática de documentos.</p>
+    </header>
+
+    <div class="sis__abre">
+      <div class="sis__desc entra" style="--i: 3">
+        <p class="corpo">A central de legalizações da Prime. Centraliza empresas, processos, alvarás e licenças, e acompanha cada legalização do começo ao fim, com uma agenda de vencimentos e a leitura automática dos documentos.</p>
+        <p class="corpo sis__objetivo"><b>Objetivo.</b> Garantir que nenhuma licença vença sem aviso e que todo documento de legalização esteja guardado, conferido e fácil de achar.</p>
+      </div>
+      <dl class="sis__ficha entra" style="--i: 4">
+        <div><dt class="rotulo">Situação</dt><dd><span class="sis__selo">Em uso</span></dd></div>
+        <div><dt class="rotulo">Quem usa</dt><dd>Legalização, Diretoria</dd></div>
+        <div><dt class="rotulo">Para que serve</dt><dd>Ver o que vence em 7, 15 e 30 dias.</dd></div>
+      </dl>
+    </div>
+
+    <figure class="sis__tela entra"><div class="player" data-player data-video="alvara" data-titulo="Sistema Alvará — demonstração">
+        <video class="player__video" muted playsinline loop preload="none" aria-label="Sistema Alvará — demonstração"></video>
+        <img class="player__capa" src="./posters/alvara.jpg" width="1600" height="900" alt="Tela do Sistema Alvará" loading="lazy" decoding="async">
+        <button class="player__assistir" type="button">
+          <span class="player__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <span class="player__rotulo">Assistir à demonstração<small>40s, com som</small></span>
+        </button>
+        <div class="player__barra" hidden>
+          <button class="player__botao" type="button" data-acao="tocar" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="i-play" d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+          <input class="player__tempo" type="range" min="0" max="1000" value="0" step="1" aria-label="Posição do vídeo">
+          <span class="player__relogio">0:00</span>
+          <button class="player__botao" type="button" data-acao="som" aria-label="Tirar o som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="i-onda" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="i-mudo" d="M15.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <button class="player__botao" type="button" data-acao="tela" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div></figure>
+
+    <div class="sis__grade">
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">Por que foi criado</h3>
+        <p class="corpo">Licença vencida, documento perdido, prazo que ninguém viu: são os riscos de acompanhar legalizações em pastas e planilhas.</p>
+        <ul class="sis__dores"><li>Vencimentos de alvarás e licenças conferidos à mão.</li><li>Documentos guardados em pastas sem versão nem histórico.</li><li>Cadastro de empresa digitado a partir do cartão CNPJ.</li><li>Exigências diferentes em cada estado e município.</li></ul>
+      </div>
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">O que ele faz</h3>
+        <ul class="sis__funcoes"><li><b>Visão geral com filtros</b><span>Total de empresas, processos em andamento, aguardando documentação ou aprovação; licenças emitidas, vencidas e que vencem em até 30 dias. Filtros por estado, município, tipo de licença e período recalculam tudo na hora.</span></li><li><b>Agenda de vencimentos</b><span>Separa sozinha os vencidos e os que vencem em 7, 15 e 30 dias, pelas datas reais dos documentos.</span></li><li><b>Ficha da empresa</b><span>Dados, processos, alvarás e licenças, vencimentos, documentos, protocolos, pendências e o histórico de quem fez o quê.</span></li><li><b>Anexação inteligente</b><span>Recebe PDF, foto ou Word, lê o arquivo no próprio computador, sem custo, e identifica o tipo do documento, a razão social, o CNPJ e o endereço. Se o CNPJ for de outra empresa, avisa antes de anexar.</span></li><li><b>Cadastro pelo cartão CNPJ</b><span>Os campos aparecem preenchidos para revisão. Nada é gravado antes da confirmação, e o original fica na pasta da empresa.</span></li><li><b>Processos e licenças</b><span>Cada legalização da abertura à emissão, etapa por etapa, com prazo e responsável. Licenças com órgão, emissão, vencimento e situação: vigente, próxima do vencimento, vencida ou dispensa.</span></li><li><b>Estados e municípios</b><span>Cada localidade com os seus órgãos e exigências, sem misturar as regras de uma cidade com as de outra.</span></li><li><b>Arquivo, importação e relatórios</b><span>Arquivo digital em pastas, com versões; importação de planilha com prévia antes de gravar; relatórios em Excel ou PDF.</span></li><li><b>Configurações e auditoria</b><span>Equipe, permissões, tipos de licença e etapas dos processos. A auditoria registra cada ação.</span></li></ul>
+      </div>
+    </div>
+
+    <div class="sis__bloco sis__bloco--vant">
+      <h3 class="h3 sis__h entra">Vantagens</h3>
+      <ul class="sis__vantagens"><li class="entra" style="--i: 0"><span class="rotulo">Menos falhas</span><p>A agenda calcula os vencimentos pelas datas dos documentos, e o aviso de CNPJ diferente evita anexar na empresa errada.</p></li><li class="entra" style="--i: 1"><span class="rotulo">Menos trabalho manual</span><p>O cadastro e a anexação partem da leitura do documento, em vez da digitação campo a campo.</p></li><li class="entra" style="--i: 2"><span class="rotulo">Mais controle</span><p>Cada licença tem situação, órgão e vencimento; cada ação fica registrada na auditoria.</p></li><li class="entra" style="--i: 3"><span class="rotulo">Informação centralizada</span><p>Tudo o que é da empresa, de processos a protocolos, fica na ficha dela.</p></li><li class="entra" style="--i: 4"><span class="rotulo">Economia de tempo</span><p>A leitura é feita no próprio computador, sem custo por documento.</p></li></ul>
+    </div>
+
+    <div class="sis__impacto entra">
+      <h3 class="rotulo sis__impacto-rotulo"><i aria-hidden="true"></i>Impacto para a Prime</h3>
+      <p class="sis__impacto-frase">Para a legalização, o sistema troca a conferência manual de datas por uma agenda que avisa antes. Para a Prime, reduz o risco de um cliente ficar com licença vencida e deixa cada documento guardado, com versão e histórico.</p>
+    </div>
+
+    <div class="sis__hoje">
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">Onde está hoje</h3>
+        <p class="corpo">No ar no navegador; a equipe usa este endereço.</p>
+      </div>
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">O que falta</h3>
+        <ul class="sis__falta"><li>Mudar o banco de dados para uma conta própria da Prime (aguarda vaga numa conta gratuita).</li></ul>
+      </div>
+      <div class="sis__acoes entra">
+        <a class="btn btn--acento" href="https://italosousaprime-arch.github.io/sistema-alvara/" target="_blank" rel="noopener">Abrir o Sistema Alvará <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn btn--fio" href="#lumen">Próximo: Lumen <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sis" id="lumen" data-fundo="tinta" data-painel data-fica aria-labelledby="lumen-titulo">
+  <div class="cont">
+    <header class="sis__topo">
+      <p class="rotulo sis__rotulo entra" style="--i: 0"><i aria-hidden="true"></i>Sistema 4 de 7 · Apresentações gerenciais</p>
+      <h2 class="sis__nome linhas" id="lumen-titulo"><span class="l" style="--i: 0"><span>Lumen</span></span></h2>
+      <p class="sis__resumo entra" style="--i: 2">Do balanço e da DRE à apresentação pronta para o cliente.</p>
+    </header>
+
+    <div class="sis__abre">
+      <div class="sis__desc entra" style="--i: 3">
+        <p class="corpo">Sistema feito para quem apresenta resultados ao cliente. Recebe o balanço, a DRE e as planilhas, confere os números, calcula os indicadores e monta a apresentação com a identidade visual do cliente.</p>
+        <p class="corpo sis__objetivo"><b>Objetivo.</b> Encurtar o caminho entre os documentos contábeis e uma apresentação gerencial clara, conferida e pronta para a reunião.</p>
+      </div>
+      <dl class="sis__ficha entra" style="--i: 4">
+        <div><dt class="rotulo">Situação</dt><dd><span class="sis__selo">Em validação</span></dd></div>
+        <div><dt class="rotulo">Quem usa</dt><dd>Contábil, Diretoria</dd></div>
+        <div><dt class="rotulo">Para que serve</dt><dd>Chegar à reunião com a apresentação pronta.</dd></div>
+      </dl>
+    </div>
+
+    <figure class="sis__tela entra"><div class="player" data-player data-video="lumen" data-titulo="Lumen — demonstração">
+        <video class="player__video" muted playsinline loop preload="none" aria-label="Lumen — demonstração"></video>
+        <img class="player__capa" src="./posters/lumen.jpg" width="1600" height="900" alt="Tela do Lumen" loading="lazy" decoding="async">
+        <button class="player__assistir" type="button">
+          <span class="player__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <span class="player__rotulo">Assistir à demonstração<small>40s, com som</small></span>
+        </button>
+        <div class="player__barra" hidden>
+          <button class="player__botao" type="button" data-acao="tocar" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="i-play" d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+          <input class="player__tempo" type="range" min="0" max="1000" value="0" step="1" aria-label="Posição do vídeo">
+          <span class="player__relogio">0:00</span>
+          <button class="player__botao" type="button" data-acao="som" aria-label="Tirar o som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="i-onda" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="i-mudo" d="M15.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <button class="player__botao" type="button" data-acao="tela" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div></figure>
+
+    <div class="sis__grade">
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">Por que foi criado</h3>
+        <p class="corpo">Reunião com o cliente amanhã, e a apresentação ainda nem começou: montar slides à mão a partir de PDFs e planilhas toma tempo e abre espaço para número errado.</p>
+        <ul class="sis__dores"><li>Números copiados de PDF e Excel para os slides.</li><li>Divergências entre arquivos descobertas tarde.</li><li>Indicadores calculados à parte, em planilha.</li><li>Cada apresentação montada do zero.</li></ul>
+      </div>
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">O que ele faz</h3>
+        <ul class="sis__funcoes"><li><b>Leitura dos documentos</b><span>Balanço, DRE e planilhas de Excel: o sistema lê tudo e reconhece a empresa sozinho.</span></li><li><b>Conferência</b><span>Quando um número não bate entre os arquivos, ele mostra os dois lado a lado e a decisão é de quem confere, com um clique. Cada dado fica validado, pendente ou para revisão.</span></li><li><b>Indicadores</b><span>Margem, liquidez e endividamento calculados na hora.</span></li><li><b>Apresentação automática</b><span>A apresentação se monta sozinha, com a identidade visual do cliente, separada da identidade do sistema.</span></li><li><b>Editor</b><span>Trocar o título, esconder um slide, mudar a ordem.</span></li><li><b>Reunião e exportação</b><span>Apresentar em tela cheia, levar em PDF ou Excel, ou mandar um link.</span></li><li><b>Painel, empresas e histórico</b><span>Painel do escritório, cadastro de empresas e histórico de tudo o que foi gerado.</span></li></ul>
+      </div>
+    </div>
+
+    <div class="sis__bloco sis__bloco--vant">
+      <h3 class="h3 sis__h entra">Vantagens</h3>
+      <ul class="sis__vantagens"><li class="entra" style="--i: 0"><span class="rotulo">Economia de tempo</span><p>A apresentação sai dos próprios documentos, em vez de ser montada slide a slide.</p></li><li class="entra" style="--i: 1"><span class="rotulo">Menos falhas</span><p>As divergências entre arquivos aparecem antes da reunião, não durante.</p></li><li class="entra" style="--i: 2"><span class="rotulo">Padronização</span><p>Toda apresentação segue a mesma estrutura de indicadores.</p></li><li class="entra" style="--i: 3"><span class="rotulo">Acompanhamento fácil</span><p>O histórico guarda o que foi apresentado a cada cliente.</p></li></ul>
+    </div>
+
+    <div class="sis__impacto entra">
+      <h3 class="rotulo sis__impacto-rotulo"><i aria-hidden="true"></i>Impacto para a Prime</h3>
+      <p class="sis__impacto-frase">O Lumen eleva a entrega da Prime: o cliente recebe uma leitura gerencial dos seus números, com a cara dele, e o contador chega à reunião com tudo conferido. É serviço de mais valor feito em menos tempo de montagem.</p>
+    </div>
+
+    <div class="sis__hoje">
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">Onde está hoje</h3>
+        <p class="corpo">Publicado na nuvem em 14/12/2026; em validação com o primeiro acesso.</p>
+      </div>
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">O que falta</h3>
+        <ul class="sis__falta"><li>Validar o comparativo com uma segunda competência real.</li><li>Ler PDF escaneado (reconhecimento de texto ainda não instalado).</li></ul>
+      </div>
+      <div class="sis__acoes entra">
+        <a class="btn btn--acento" href="https://italosousaprime-arch.github.io/lumen/" target="_blank" rel="noopener">Abrir o Lumen <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn btn--fio" href="#agente">Próximo: Agente de Reuniões <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sis" id="agente" data-fundo="papel" data-painel data-fica aria-labelledby="agente-titulo">
+  <div class="cont">
+    <header class="sis__topo">
+      <p class="rotulo sis__rotulo entra" style="--i: 0"><i aria-hidden="true"></i>Sistema 5 de 7 · Produtividade com IA</p>
+      <h2 class="sis__nome linhas" id="agente-titulo"><span class="l" style="--i: 0"><span>Agente de Reuniões</span></span></h2>
+      <p class="sis__resumo entra" style="--i: 2">Escuta a reunião e entrega tarefas, prazos, decisões e o relatório.</p>
+    </header>
+
+    <div class="sis__abre">
+      <div class="sis__desc entra" style="--i: 3">
+        <p class="corpo">Um copiloto de reuniões. Ele escuta, transcreve e organiza a conversa ao vivo: cada fala vira tarefa, responsável, prazo, decisão ou pendência. No fim, entrega o relatório em PDF.</p>
+        <p class="corpo sis__objetivo"><b>Objetivo.</b> Que nenhuma tarefa combinada em reunião se perca: quem ficou com o quê, até quando e o que foi decidido.</p>
+      </div>
+      <dl class="sis__ficha entra" style="--i: 4">
+        <div><dt class="rotulo">Situação</dt><dd><span class="sis__selo">Em testes</span></dd></div>
+        <div><dt class="rotulo">Quem usa</dt><dd>Recepção, Fiscal, Pessoal, Contábil, Legalização, Diretoria</dd></div>
+        <div><dt class="rotulo">Para que serve</dt><dd>Sair da reunião com as tarefas já distribuídas.</dd></div>
+      </dl>
+    </div>
+
+    <figure class="sis__tela entra"><div class="player" data-player data-video="agente" data-titulo="Agente de Reuniões — demonstração">
+        <video class="player__video" muted playsinline loop preload="none" aria-label="Agente de Reuniões — demonstração"></video>
+        <img class="player__capa" src="./posters/agente.jpg" width="1600" height="900" alt="Tela do Agente de Reuniões" loading="lazy" decoding="async">
+        <button class="player__assistir" type="button">
+          <span class="player__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          <span class="player__rotulo">Assistir à demonstração<small>1min34, com som · Vídeo ainda em finalização.</small></span>
+        </button>
+        <div class="player__barra" hidden>
+          <button class="player__botao" type="button" data-acao="tocar" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pausa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/><path class="i-play" d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+          <input class="player__tempo" type="range" min="0" max="1000" value="0" step="1" aria-label="Posição do vídeo">
+          <span class="player__relogio">0:00</span>
+          <button class="player__botao" type="button" data-acao="som" aria-label="Tirar o som"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="i-onda" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="i-mudo" d="M15.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <button class="player__botao" type="button" data-acao="tela" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div></figure>
+
+    <div class="sis__grade">
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">Por que foi criado</h3>
+        <p class="corpo">A reunião acabou, e agora? Quem ficou com cada tarefa? Qual era o prazo? Sem registro, o combinado depende da memória de cada um.</p>
+        <ul class="sis__dores"><li>Atas escritas depois, de memória, quando são escritas.</li><li>Tarefas sem responsável ou sem prazo claros.</li><li>Decisões que se perdem entre uma reunião e outra.</li></ul>
+      </div>
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">O que ele faz</h3>
+        <ul class="sis__funcoes"><li><b>Transcrição ao vivo</b><span>A conversa aparece escrita enquanto acontece, com um modelo de voz que acerta nomes e siglas como DAS e DCTF Web.</span></li><li><b>Tarefas, prazos e decisões</b><span>Cada fala relevante vira tarefa, responsável, prazo, decisão ou pendência, na hora.</span></li><li><b>Alertas de dúvida</b><span>Quando algo fica no ar, como &quot;qual João?&quot;, ele avisa para ninguém esquecer.</span></li><li><b>Relatório final</b><span>A IA revisa tudo e entrega o relatório em PDF, guardado no histórico, com busca.</span></li><li><b>Equipe e setores</b><span>O cadastro da equipe e dos setores ensina o agente a saber quem é quem.</span></li><li><b>Entra na sala sozinho</b><span>Participa do Google Meet, já testado numa reunião de verdade; Teams e Zoom estão preparados, testados em sala simulada.</span></li><li><b>Celular e privacidade</b><span>Funciona pelo celular, e o áudio é processado dentro da Prime: nada é enviado para fora.</span></li></ul>
+      </div>
+    </div>
+
+    <div class="sis__bloco sis__bloco--vant">
+      <h3 class="h3 sis__h entra">Vantagens</h3>
+      <ul class="sis__vantagens"><li class="entra" style="--i: 0"><span class="rotulo">Economia de tempo</span><p>A ata e a lista de tarefas ficam prontas quando a reunião termina.</p></li><li class="entra" style="--i: 1"><span class="rotulo">Comunicação interna</span><p>Todos recebem o mesmo registro do que foi combinado.</p></li><li class="entra" style="--i: 2"><span class="rotulo">Menos falhas</span><p>Pontos ambíguos são sinalizados durante a reunião, enquanto ainda dá para perguntar.</p></li><li class="entra" style="--i: 3"><span class="rotulo">Acompanhamento fácil</span><p>O histórico com busca permite voltar a qualquer decisão.</p></li></ul>
+    </div>
+
+    <div class="sis__impacto entra">
+      <h3 class="rotulo sis__impacto-rotulo"><i aria-hidden="true"></i>Impacto para a Prime</h3>
+      <p class="sis__impacto-frase">Reuniões passam a terminar com entregáveis: tarefas com dono e prazo, decisões registradas e um relatório para consulta. Quando conectado ao Sistema Prime, o que for combinado poderá virar demanda direto no painel.</p>
+    </div>
+
+    <div class="sis__hoje">
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">Onde está hoje</h3>
+        <p class="corpo">Funcionando e testado numa reunião real no Google Meet.</p>
+      </div>
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">O que falta</h3>
+        <ul class="sis__falta"><li>Testar com a equipe em reuniões reais e cadastrar todos.</li><li>Criar a conta Google do agente.</li><li>Colocar num servidor sempre ligado, para não depender deste computador.</li><li>Conectar ao Sistema Prime.</li></ul>
+      </div>
+      <div class="sis__acoes entra">
+        
+        <a class="btn btn--fio" href="#fiscal">Próximo: PRIME FISCAL <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sis" id="fiscal" data-fundo="tinta" data-painel data-fica aria-labelledby="fiscal-titulo">
+  <div class="cont">
+    <header class="sis__topo">
+      <p class="rotulo sis__rotulo entra" style="--i: 0"><i aria-hidden="true"></i>Sistema 6 de 7 · Gestão fiscal</p>
+      <h2 class="sis__nome linhas" id="fiscal-titulo"><span class="l" style="--i: 0"><span>PRIME FISCAL</span></span></h2>
+      <p class="sis__resumo entra" style="--i: 2">Central fiscal com agenda de obrigações, documentos e leitura local.</p>
+    </header>
+
+    <div class="sis__abre">
+      <div class="sis__desc entra" style="--i: 3">
+        <p class="corpo">A central inteligente de gestão fiscal. Reúne o cadastro fiscal das empresas, os documentos com validade, as tarefas e pendências, uma agenda de obrigações com regras de vencimento e um assistente que responde perguntas sobre a carteira.</p>
+        <p class="corpo sis__objetivo"><b>Objetivo.</b> Dar ao setor fiscal um lugar só para a carteira, os prazos e os documentos, com automações que apontam o que falta antes que vire atraso.</p>
+      </div>
+      <dl class="sis__ficha entra" style="--i: 4">
+        <div><dt class="rotulo">Situação</dt><dd><span class="sis__selo">Em desenvolvimento</span></dd></div>
+        <div><dt class="rotulo">Quem usa</dt><dd>Fiscal, Legalização</dd></div>
+        <div><dt class="rotulo">Para que serve</dt><dd>Ver o que falta em cada empresa antes do prazo.</dd></div>
+      </dl>
+    </div>
+
+    <figure class="sis__tela entra"><div class="sis__sem-video">
+        <ul class="sis__modulos"><li>Central de empresas</li><li>Importação segura</li><li>Documentos com validade</li><li>Leitura de documentos local</li><li>Tarefas, pendências e diagnóstico</li></ul>
+        <p>Vídeo de demonstração ainda não gravado.</p>
+      </div></figure>
+
+    <div class="sis__grade">
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">Por que foi criado</h3>
+        <p class="corpo">O fiscal lida com inscrições, regimes, documentos com validade e obrigações com regras de prazo diferentes. Controlar isso em planilha exige conferência constante.</p>
+        <ul class="sis__dores"><li>Cadastros incompletos que só aparecem quando faltam.</li><li>Documentos vencidos descobertos tarde.</li><li>Prazos de obrigações calculados à mão (dia fixo, dia útil, feriados).</li><li>Importações de planilha que podem sobrescrever dados.</li></ul>
+      </div>
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">O que ele faz</h3>
+        <ul class="sis__funcoes"><li><b>Central de empresas</b><span>Busca global, filtros avançados e ficha da empresa em abas: tributário, inscrições, responsáveis. Exportação para Excel.</span></li><li><b>Importação segura</b><span>Planilhas e arquivos com prévia editável, checagem de duplicidade por CNPJ e histórico. Nada é sobrescrito sem autorização.</span></li><li><b>Documentos com validade</b><span>Situação calculada pela data, anexos com versões e uma tela de vencimentos.</span></li><li><b>Leitura de documentos local</b><span>Cartão CNPJ e alvarás em PDF, foto ou Word lidos no próprio computador, sem IA externa.</span></li><li><b>Tarefas, pendências e diagnóstico</b><span>O diagnóstico da empresa separa o que falta no cadastro do que está vencido ou irregular.</span></li><li><b>Automações</b><span>Regras que rodam sozinhas, com fila, novas tentativas e histórico.</span></li><li><b>Agenda fiscal</b><span>Obrigações com regra de vencimento (dia fixo, dia útil, último dia útil), modelos por regime, feriados municipais, calendário e comprovantes. Só regra validada gera prazo.</span></li><li><b>Prime IA local</b><span>Perguntas sobre a carteira respondidas pelo próprio sistema, sem enviar dados de clientes para fora.</span></li><li><b>Painel e auditoria</b><span>Indicadores clicáveis, área de atenção por prioridade, permissões e registro das ações.</span></li></ul>
+      </div>
+    </div>
+
+    <div class="sis__bloco sis__bloco--vant">
+      <h3 class="h3 sis__h entra">Vantagens</h3>
+      <ul class="sis__vantagens"><li class="entra" style="--i: 0"><span class="rotulo">Menos falhas</span><p>O diagnóstico aponta o cadastro incompleto e o documento vencido antes que virem problema.</p></li><li class="entra" style="--i: 1"><span class="rotulo">Mais controle</span><p>Prazos calculados por regras validadas, com feriados, em vez de contas à mão.</p></li><li class="entra" style="--i: 2"><span class="rotulo">Menos trabalho manual</span><p>Automações e leitura de documentos substituem conferências repetitivas.</p></li><li class="entra" style="--i: 3"><span class="rotulo">Processos organizados</span><p>Importações com prévia e histórico, sem sobrescrever nada sem autorização.</p></li></ul>
+    </div>
+
+    <div class="sis__impacto entra">
+      <h3 class="rotulo sis__impacto-rotulo"><i aria-hidden="true"></i>Impacto para a Prime</h3>
+      <p class="sis__impacto-frase">Para o fiscal, é trocar a conferência constante por um sistema que avisa. Para a Prime, é a base para cumprir prazos com regra conferida e manter os dados dos clientes dentro de casa.</p>
+    </div>
+
+    <div class="sis__hoje">
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">Onde está hoje</h3>
+        <p class="corpo">Em desenvolvimento, rodando na rede da Prime. As etapas principais foram entregues.</p>
+      </div>
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">O que falta</h3>
+        <ul class="sis__falta"><li>Validar as regras de vencimento da agenda.</li><li>Importação de obrigações por planilha.</li><li>Etapa final de verificação e documentação.</li><li>Gravar o vídeo de demonstração.</li></ul>
+      </div>
+      <div class="sis__acoes entra">
+        
+        <a class="btn btn--fio" href="#agentes">Próximo: Prime Agents <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sis" id="agentes" data-fundo="papel" data-painel data-fica aria-labelledby="agentes-titulo">
+  <div class="cont">
+    <header class="sis__topo">
+      <p class="rotulo sis__rotulo entra" style="--i: 0"><i aria-hidden="true"></i>Sistema 7 de 7 · Inteligência artificial</p>
+      <h2 class="sis__nome linhas" id="agentes-titulo"><span class="l" style="--i: 0"><span>Prime Agents</span></span></h2>
+      <p class="sis__resumo entra" style="--i: 2">Uma equipe de agentes de IA que prepara o trabalho da recepção.</p>
+    </header>
+
+    <div class="sis__abre">
+      <div class="sis__desc entra" style="--i: 3">
+        <p class="corpo">Uma equipe de agentes de inteligência artificial para a recepção, criada com uma metodologia própria de construção e teste. Cada agente tem uma função; o coordenador organiza o pedido e os especialistas preparam o material para o colaborador revisar.</p>
+        <p class="corpo sis__objetivo"><b>Objetivo.</b> Agilizar o atendimento da recepção com textos e registros padronizados, sem tirar do colaborador a decisão de enviar.</p>
+      </div>
+      <dl class="sis__ficha entra" style="--i: 4">
+        <div><dt class="rotulo">Situação</dt><dd><span class="sis__selo">Piloto</span></dd></div>
+        <div><dt class="rotulo">Quem usa</dt><dd>Recepção</dd></div>
+        <div><dt class="rotulo">Para que serve</dt><dd>Preparar o retorno ao cliente para revisão.</dd></div>
+      </dl>
+    </div>
+
+    <figure class="sis__tela entra"><div class="sis__sem-video">
+        <ul class="sis__modulos"><li>Coordenador</li><li>Atendimento</li><li>Consulta de empresas</li><li>Documentos</li><li>Solicitações</li></ul>
+        <p>Vídeo de demonstração ainda não gravado.</p>
+      </div></figure>
+
+    <div class="sis__grade">
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">Por que foi criado</h3>
+        <p class="corpo">Boa parte do trabalho da recepção é interpretar o pedido, achar o setor certo, dizer ao cliente quais documentos enviar e escrever o retorno.</p>
+        <ul class="sis__dores"><li>Respostas aos clientes redigidas do zero a cada contato.</li><li>Dúvida sobre qual setor responde por cada assunto.</li><li>Listas de documentos pedidas de formas diferentes.</li></ul>
+      </div>
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">O que ele faz</h3>
+        <ul class="sis__funcoes"><li><b>Coordenador</b><span>Interpreta o pedido, aponta o que falta, indica o destino, redige as tarefas e consolida os resultados.</span></li><li><b>Atendimento</b><span>Classifica o contato, indica o setor e redige o retorno para o colaborador revisar.</span></li><li><b>Consulta de empresas</b><span>Consulta, na planilha preparada pela recepção, o regime e os responsáveis de uma empresa.</span></li><li><b>Documentos</b><span>Informa quais documentos pedir em cada assunto, pela lista mantida pela Prime.</span></li><li><b>Solicitações</b><span>Transforma o pedido do cliente num registro padronizado, pronto para copiar.</span></li><li><b>Auditoria</b><span>Confere o texto antes do uso, comparando com o relato original, e aponta correções.</span></li><li><b>Escritório virtual</b><span>Painel onde o pedido passa pelo coordenador, pelos especialistas e pela auditoria e volta consolidado.</span></li></ul>
+      </div>
+    </div>
+
+    <div class="sis__bloco sis__bloco--vant">
+      <h3 class="h3 sis__h entra">Vantagens</h3>
+      <ul class="sis__vantagens"><li class="entra" style="--i: 0"><span class="rotulo">Padronização</span><p>Retornos e registros saem sempre no mesmo formato.</p></li><li class="entra" style="--i: 1"><span class="rotulo">Menos falhas</span><p>A auditoria confere cada texto contra o relato antes de ele ser usado.</p></li><li class="entra" style="--i: 2"><span class="rotulo">Economia de tempo</span><p>O colaborador revisa um rascunho em vez de escrever do zero.</p></li></ul>
+    </div>
+
+    <div class="sis__impacto entra">
+      <h3 class="rotulo sis__impacto-rotulo"><i aria-hidden="true"></i>Impacto para a Prime</h3>
+      <p class="sis__impacto-frase">Os agentes não substituem a recepção: preparam o trabalho para ela. Nada é enviado sozinho. O ganho está na padronização do atendimento e no tempo que sobra para o contato com o cliente.</p>
+    </div>
+
+    <div class="sis__hoje">
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">Onde está hoje</h3>
+        <p class="corpo">Seis agentes instalados e testados neste computador; escritório virtual em protótipo.</p>
+      </div>
+      <div class="sis__bloco entra">
+        <h3 class="h3 sis__h">O que falta</h3>
+        <ul class="sis__falta"><li>Agente de Pendências e Prazos, que depende da planilha de obrigações.</li><li>Gravar o vídeo de demonstração.</li></ul>
+      </div>
+      <div class="sis__acoes entra">
+        
+        <a class="btn btn--fio" href="#camadas">Antes e agora <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+    <!-- Antes e agora: quatro colunas em sanfona, uma por transformação. A ativa abre, ganha a cor e desenha a mudança
+     em linha; troca no hover, no foco, no clique e no toque (nunca pela rolagem). Comparações de processo: nenhum
+     número foi medido, por isso nenhum aparece aqui. -->
+<section class="camadas" id="camadas" data-fundo="papel" data-painel aria-labelledby="camadas-titulo">
+  <div class="cont">
+    <h2 class="h2 linhas camadas__titulo" id="camadas-titulo">
+      <span class="l" style="--i: 0"><span>Antes e agora.</span></span>
+    </h2>
+    <div class="sanfona">
+      <article class="aba is-ativa entra" style="--i: 1" data-aba tabindex="0" aria-expanded="true">
+        <div class="aba__topo">
+          <span class="aba__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10l6 6v8H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 13h8M8 16.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="rotulo">Manual → digital</span>
+        </div>
+        <svg class="aba__desenho" viewBox="0 0 320 240" aria-hidden="true">
+          <rect pathLength="1" x="16" y="40" width="104" height="140" rx="10"/>
+          <path pathLength="1" d="M34 72h68M34 96h68M34 120h44M34 144h56"/>
+          <path pathLength="1" d="M140 110h34M164 98l12 12-12 12"/>
+          <rect pathLength="1" x="194" y="28" width="112" height="184" rx="12"/>
+          <rect pathLength="1" x="210" y="52" width="80" height="22" rx="6"/>
+          <rect pathLength="1" x="210" y="86" width="80" height="22" rx="6"/>
+          <rect pathLength="1" x="210" y="120" width="80" height="22" rx="6"/>
+          <rect class="cheio" x="210" y="164" width="52" height="24" rx="7"/>
+        </svg>
+        <h3 class="h3 aba__titulo">Do manual ao digital.</h3>
+        <p class="aba__texto">Antes, a ficha da empresa era digitada campo a campo a partir do cartão CNPJ. Agora o documento é enviado, o sistema lê e preenche, e alguém confere.</p>
+        <a class="btn btn--p btn--claro aba__btn" href="#alvara">Ver no Sistema Alvará <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </article>
+      <article class="aba entra" style="--i: 2" data-aba tabindex="0" aria-expanded="false">
+        <div class="aba__topo">
+          <span class="aba__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 3.5v3.5M12 17v3.5M3.5 12H7M17 12h3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="rotulo">Espalhado → centralizado</span>
+        </div>
+        <svg class="aba__desenho" viewBox="0 0 320 240" aria-hidden="true">
+          <rect pathLength="1" x="122" y="82" width="76" height="76" rx="14"/>
+          <rect pathLength="1" x="18" y="22" width="58" height="40" rx="8"/>
+          <rect pathLength="1" x="244" y="20" width="58" height="40" rx="8"/>
+          <rect pathLength="1" x="16" y="178" width="58" height="40" rx="8"/>
+          <rect pathLength="1" x="246" y="180" width="58" height="40" rx="8"/>
+          <path pathLength="1" d="M76 52c30 0 30 44 46 50M244 50c-30 0-30 44-46 52M74 188c30 0 32-40 48-48M246 190c-30 0-32-42-48-50"/>
+          <rect class="cheio" x="146" y="106" width="28" height="28" rx="6"/>
+        </svg>
+        <h3 class="h3 aba__titulo">Do espalhado ao centralizado.</h3>
+        <p class="aba__texto">Antes, os dados da empresa ficavam em planilhas, pastas, e-mails e conversas. Agora há uma ficha por empresa, com processos, documentos, responsáveis e histórico.</p>
+        <a class="btn btn--p btn--claro aba__btn" href="#sistema-prime">Ver no Sistema Prime <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </article>
+      <article class="aba entra" style="--i: 3" data-aba tabindex="0" aria-expanded="false">
+        <div class="aba__topo">
+          <span class="aba__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="rotulo">Conferido à mão → automático</span>
+        </div>
+        <svg class="aba__desenho" viewBox="0 0 320 240" aria-hidden="true">
+          <rect pathLength="1" x="20" y="34" width="208" height="176" rx="14"/>
+          <path pathLength="1" d="M20 74h208M72 74v136M124 74v136M176 74v136M20 120h208M20 166h208"/>
+          <path pathLength="1" d="M68 20v28M180 20v28"/>
+          <path pathLength="1" d="M262 96a26 26 0 0 1 26 26v22l10 14h-72l10-14v-22a26 26 0 0 1 26-26zM252 168a10 10 0 0 0 20 0"/>
+          <rect class="cheio" x="132" y="128" width="36" height="30" rx="5"/>
+        </svg>
+        <h3 class="h3 aba__titulo">Do conferido à mão ao automático.</h3>
+        <p class="aba__texto">Antes, vencimentos e obrigações eram conferidos de cabeça ou em planilha, mês a mês. Agora a agenda separa os vencidos e os de 7, 15 e 30 dias, e as obrigações se abrem sozinhas no dia 1.</p>
+        <a class="btn btn--p btn--claro aba__btn" href="#alvara">Ver a agenda <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </article>
+      <article class="aba entra" style="--i: 4" data-aba tabindex="0" aria-expanded="false">
+        <div class="aba__topo">
+          <span class="aba__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h9l3 3V19.5H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 13l2.2 2.2L15 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="rotulo">Repetitivo → otimizado</span>
+        </div>
+        <svg class="aba__desenho" viewBox="0 0 320 240" aria-hidden="true">
+          <rect pathLength="1" x="16" y="60" width="96" height="124" rx="10"/>
+          <rect pathLength="1" x="30" y="46" width="96" height="124" rx="10"/>
+          <rect pathLength="1" x="44" y="32" width="96" height="124" rx="10"/>
+          <path pathLength="1" d="M158 112h32M180 100l12 12-12 12"/>
+          <rect pathLength="1" x="208" y="40" width="100" height="160" rx="12"/>
+          <path pathLength="1" d="M224 72h68M224 96h52M224 120h60"/>
+          <path pathLength="1" d="M236 162l14 14 26-30"/>
+          <rect class="cheio" x="224" y="136" width="10" height="10" rx="2"/>
+        </svg>
+        <h3 class="h3 aba__titulo">Do repetitivo ao otimizado.</h3>
+        <p class="aba__texto">Antes, a ata era escrita de memória, a apresentação montada slide a slide e a resposta redigida do zero. Agora o relatório da reunião sai pronto, a apresentação é gerada dos documentos e o rascunho chega para revisar.</p>
+        <a class="btn btn--p btn--claro aba__btn" href="#agente">Ver no Agente de Reuniões <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </article>
+    </div>
+    <p class="camadas__nota entra">Comparações de processo. Nenhum percentual ou economia foi medido, e por isso nenhum número aparece aqui.</p>
+  </div>
+</section>
+
+    <!-- Demonstrações: os vídeos dos sistemas numa grade de cinco cartões; no hover a foto aproxima e o play entra.
+     O clique abre o vídeo numa janela (sem JS, o link leva à seção do sistema). -->
+<section class="notas" id="notas" data-fundo="papel" data-fica aria-labelledby="notas-titulo">
+  <div class="cont">
+    <h2 class="h2 notas__titulo" id="notas-titulo" data-varre-titulo>
+      <span class="vl">Os sistemas em vídeo.</span>
+      <span class="vl">Cinco demonstrações gravadas.</span>
+    </h2>
+    <div class="grade">
+      <a class="nota nota--foto nota--grande entra" style="--i: 0" href="#sistema-prime" data-assistir="sistema-prime">
+        <img src="./img/notas/sistema-prime.webp" width="1240" height="1220" alt="Sistema Prime: os departamentos fiscal, pessoal, contábil e societário" loading="lazy" decoding="async">
+        <span class="nota__tag rotulo"><i></i>Gestão · 1min32</span>
+        <span class="nota__titulo">Sistema Prime: equipe, demandas e obrigações num painel.</span>
+        <span class="nota__seta" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M4 2.5v7l5.5-3.5z" fill="currentColor"/></svg></span>
+      </a>
+      <a class="nota nota--cor entra" style="--i: 1" href="#recepcao" data-assistir="recepcao">
+        <span class="nota__tag rotulo"><i></i>Recepção · 1min52</span>
+        <span class="nota__dupla"><b>Prime</b><s></s><b>Recepção</b></span>
+        <span class="nota__titulo">A recepção inteira num ambiente só.</span>
+        <span class="nota__seta" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M4 2.5v7l5.5-3.5z" fill="currentColor"/></svg></span>
+      </a>
+      <a class="nota nota--foto entra" style="--i: 2" href="#alvara" data-assistir="alvara">
+        <img src="./img/notas/alvara.webp" width="640" height="620" alt="Sistema Alvará: a agenda com os processos e as licenças que vencem em até 30 dias" loading="lazy" decoding="async">
+        <span class="nota__tag rotulo"><i></i>Legalização · 40s</span>
+        <span class="nota__titulo">Sistema Alvará: licenças e vencimentos à vista.</span>
+        <span class="nota__seta" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M4 2.5v7l5.5-3.5z" fill="currentColor"/></svg></span>
+      </a>
+      <a class="nota nota--foto entra" style="--i: 3" href="#lumen" data-assistir="lumen">
+        <img src="./img/notas/lumen.webp" width="640" height="620" alt="Lumen: indicadores calculados para uma empresa de exemplo" loading="lazy" decoding="async">
+        <span class="nota__tag rotulo"><i></i>Contábil · 40s</span>
+        <span class="nota__titulo">Lumen: do documento à reunião.</span>
+        <span class="nota__seta" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M4 2.5v7l5.5-3.5z" fill="currentColor"/></svg></span>
+      </a>
+      <a class="nota nota--tinta entra" style="--i: 4" href="#agente" data-assistir="agente">
+        <span class="nota__tag rotulo"><i></i>Reuniões · 1min34</span>
+        <span class="nota__titulo">Agente de Reuniões: vocês conversam, ele anota. Vídeo em finalização.</span>
+        <span class="nota__seta" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M4 2.5v7l5.5-3.5z" fill="currentColor"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Fecho: o painel de cor sobe como cartão. À direita, as placas da pilha em linha voltam a se juntar com a rolagem:
+     sete sistemas, uma Prime só. -->
+<section class="fecho" id="fecho" data-fundo="fecho" data-painel data-fecho aria-labelledby="fecho-titulo">
+  <div class="cont fecho__dentro">
+    <div class="fecho__texto">
+      <h2 class="fecho__titulo linhas" id="fecho-titulo">
+        <span class="l" style="--i: 0"><span>A Prime já mudou.</span></span>
+        <span class="l" style="--i: 1"><span>E segue evoluindo.</span></span>
+      </h2>
+      <p class="corpo fecho__p entra" style="--i: 2">Os sete sistemas são a base de uma Prime mais moderna: processos padronizados, controle sobre prazos e documentos, e tempo devolvido à equipe para o trabalho que exige conhecimento contábil.</p>
+      <ul class="fecho__palavras entra" style="--i: 3" aria-label="O que os sistemas trazem">
+        <li>Modernização</li><li>Automação</li><li>Padronização</li><li>Produtividade</li><li>Organização</li><li>Eficiência operacional</li><li>Evolução dos serviços</li>
+      </ul>
+      <a class="btn fecho__btn entra" style="--i: 4" href="#casos">Rever os sistemas <span class="btn__seta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+    <canvas class="fecho__desenho" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="rodape" data-fundo="tinta">
+  <div class="rodape__topo">
+    <a class="rodape__marca" href="#topo" aria-label="Voltar ao início"><span class="marca__simbolo" aria-hidden="true"></span></a>
+    <div class="rodape__col">
+      <p class="rotulo rodape__rotulo">Sistemas</p>
+      <a class="rodape__link" href="#sistema-prime"><span>Sistema Prime</span></a>
+      <a class="rodape__link" href="#recepcao"><span>Prime Recepção</span></a>
+      <a class="rodape__link" href="#alvara"><span>Sistema Alvará</span></a>
+      <a class="rodape__link" href="#lumen"><span>Lumen</span></a>
+      <a class="rodape__link" href="#agente"><span>Agente de Reuniões</span></a>
+      <a class="rodape__link" href="#fiscal"><span>PRIME FISCAL</span></a>
+      <a class="rodape__link" href="#agentes"><span>Prime Agents</span></a>
+    </div>
+    <div class="rodape__col">
+      <p class="rotulo rodape__rotulo">Setores</p>
+      <a class="rodape__link" href="#recepcao"><span>Recepção</span></a>
+      <a class="rodape__link" href="#fiscal"><span>Fiscal</span></a>
+      <a class="rodape__link" href="#sistema-prime"><span>Pessoal</span></a>
+      <a class="rodape__link" href="#lumen"><span>Contábil</span></a>
+      <a class="rodape__link" href="#alvara"><span>Legalização</span></a>
+      <a class="rodape__link" href="#sistema-prime"><span>Diretoria</span></a>
+    </div>
+    <div class="rodape__col">
+      <p class="rotulo rodape__rotulo">Apresentação</p>
+      <a class="rodape__link" href="#casos"><span>Os sistemas</span></a>
+      <a class="rodape__link" href="#camadas"><span>Antes e agora</span></a>
+      <a class="rodape__link" href="#notas"><span>Demonstrações</span></a>
+      <a class="rodape__link" href="#fecho"><span>Encerramento</span></a>
+    </div>
+    <div class="rodape__col">
+      <p class="rotulo rodape__rotulo">No ar</p>
+      <a class="rodape__link" href="https://italosousaprime-arch.github.io/" target="_blank" rel="noopener"><span>Sistema Prime</span></a>
+      <a class="rodape__link" href="https://italosousaprime-arch.github.io/recepcao/" target="_blank" rel="noopener"><span>Prime Recepção</span></a>
+      <a class="rodape__link" href="https://italosousaprime-arch.github.io/sistema-alvara/" target="_blank" rel="noopener"><span>Sistema Alvará</span></a>
+      <a class="rodape__link" href="https://italosousaprime-arch.github.io/lumen/" target="_blank" rel="noopener"><span>Lumen</span></a>
+    </div>
+  </div>
+  <p class="rodape__frase linhas">
+    <span class="l" style="--i: 0"><span>Sistemas que organizam</span></span>
+    <span class="l" style="--i: 1"><span>a operação da Prime.</span></span>
+  </p>
+  <div class="rodape__pe">
+    <div class="rodape__redes">
+      <span class="rodape__rede rotulo">Prime Soluções Contábeis</span>
+    </div>
+    <p class="rotulo rodape__legal">Apresentação à diretoria · Dezembro de 2026</p>
+  </div>
+</footer>
+
+<!-- a janela do vídeo (aberta pelos cartões acima) -->
+<dialog class="janela" aria-label="Demonstração em vídeo">
+  <div class="janela__caixa">
+    <button class="janela__fechar" type="button" aria-label="Fechar o vídeo"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7m0-7l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <video class="janela__video" controls playsinline preload="none"></video>
+    <p class="janela__titulo"></p>
+  </div>
+</dialog>
+
+
+</body>
+</html>
