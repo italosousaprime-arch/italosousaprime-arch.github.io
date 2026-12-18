@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRIME RECEBIMENTOS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0B0B'/%3E%3Cpath d='M9 22V10h7a4 4 0 0 1 0 8H9' stroke='%23FBB61B' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-BUDWQAPZ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-bFJbPfdZ.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca"><span class="logo">P</span><div><b>PRIME RECEBIMENTOS</b><small>Recebimentos em extratos, comprovantes e relatórios</small></div></div>
+  <div class="acoes">
+    <button id="bExcel" class="btn" disabled>Baixar Excel</button>
+    <button id="bCopiar" class="btn" disabled>Copiar resumo</button>
+    <button id="bLimpar" class="btn fantasma" disabled>Limpar</button>
+  </div>
+</header>
+
+<main>
+  <section class="entrada">
+    <label id="zona" class="zona" for="arquivos">
+      <input id="arquivos" type="file" multiple accept=".pdf,.ofx,.bin,.xls,.xlsx,.xlsm,.xlsb,.ods,.csv,.tsv,.txt,.docx,.odt,.rtf,.html,.htm,.zip,image/*">
+      <b>Solte os documentos aqui</b>
+      <span class="btn amarelo">Escolher arquivos</span>
+      <span>Extratos de qualquer banco, comprovantes de Pix/TED/boleto e relatórios de vendas — PDF, PDF escaneado, foto, Word, Excel, CSV, TXT, OFX ou um ZIP com vários. Os arquivos são lidos neste computador e não são enviados para lugar nenhum.</span>
+    </label>
+    <div class="campo">
+      <label for="titular">Empresa titular da conta <em>(opcional)</em></label>
+      <input id="titular" placeholder="Nome ou CNPJ (pode pôr mais de um, separados por ;) — decide quem recebe nos comprovantes" autocomplete="off">
+    </div>
+    <ul id="fila" class="fila"></ul>
+  </section>
+
+  <section id="vazio" class="vazio">
+    <h2>Nenhum documento lido ainda</h2>
+    <p>O sistema lê cada lançamento e fica só com os <b>créditos</b>. Soma como recebimento o que entrou de clientes (Pix, TED, boletos, cartões, depósitos) e deixa fora do total, numa lista à parte, as transferências entre contas próprias, os resgates e rendimentos de aplicação, os estornos e os empréstimos.</p>
+    <p>Para conferir a leitura, ele refaz a conta com o saldo do extrato (saldo anterior + créditos − débitos) e compara com o "total de créditos" impresso, quando o banco informa.</p>
+    <p><b>Comprovantes avulsos</b> contam como recebimento quando quem recebeu é a empresa titular (informe o nome ou o CNPJ). Se o mesmo valor já aparece no extrato carregado, o comprovante fica "a revisar" para não contar duas vezes.</p>
+    <p><b>Relatórios de vendas</b> (planilha ou PDF) são somados por venda ou por forma de pagamento; vendas canceladas ficam fora. No resumo em PDF, só aceita as linhas se elas fecharem com o total impresso.</p>
+  </section>
+
+  <section id="painel" hidden>
+    <div class="kpis">
+      <div class="kpi forte"><span>Total de recebimentos</span><b id="kReceb"></b><small id="kRecebQ"></small></div>
+      <div class="kpi"><span>Créditos fora do total</span><b id="kFora"></b><small id="kForaQ"></small></div>
+      <div class="kpi"><span>Todos os créditos lidos</span><b id="kCred"></b><small id="kCredQ"></small></div>
+      <div class="kpi"><span>Débitos (ignorados)</span><b id="kDeb"></b><small id="kDebQ"></small></div>
+    </div>
+
+    <div class="duas">
+      <div class="cartao"><h3>Recebimentos por tipo</h3><div id="barras" class="barras"></div></div>
+      <div class="cartao"><h3>Fora do total</h3><div id="fora" class="barras"></div></div>
+    </div>
+
+    <div id="meses" class="cartao" hidden><h3>Por mês</h3><div class="rolar"><table id="tMeses"></table></div></div>
+
+    <h3 class="sec">Arquivos lidos</h3>
+    <div id="arqs" class="arqs"></div>
+
+    <div class="cartao">
+      <div class="abas" role="tablist">
+        <button data-aba="receb" class="ativa">Recebimentos</button>
+        <button data-aba="fora">Fora do total</button>
+        <button data-aba="revisar">A revisar</button>
+        <button data-aba="todos">Todos os créditos</button>
+        <input id="busca" type="search" placeholder="Buscar no histórico ou valor" autocomplete="off">
+      </div>
+      <div class="rolar"><table id="tLanc" class="lanc"></table></div>
+      <p class="nota">Mude a categoria de qualquer crédito na própria linha: os totais refazem na hora. <span class="marca-c">!</span> = trecho em que a conta com o saldo do extrato não fechou.</p>
+    </div>
+  </section>
+</main>
+<div id="aviso" class="aviso" role="status" hidden></div>
+</body>
+</html>
